@@ -1,0 +1,4203 @@
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Leafia AI [New Beta] - Hapus Pesan Tanpa Hilangkan Ingatan AI + Web Search</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Dark Mode Variables */
+        body {
+            --bg-gradient-start: #fce4ec;
+            --bg-gradient-end: #e1f5fe;
+            --app-bg: #ffffff;
+            --header-border: #f06292;
+            --text-primary: #1a1a1a;
+            --bubble-user-bg: linear-gradient(135deg, #f06292, #4fc3f7);
+            --bubble-user-text: white;
+            --bubble-assistant-bg: #f0f4f0;
+            --bubble-assistant-border: #e0e8e0;
+            --input-bg: #f5f7f5;
+            --input-border: #f06292;
+            --sidebar-bg: #ffffff;
+            --history-item-bg: #f5f7f5;
+            --timestamp-color: #8a9a8a;
+            background: linear-gradient(135deg, var(--bg-gradient-start) 0%, var(--bg-gradient-end) 100%);
+        }
+
+        body.dark-mode {
+            --bg-gradient-start: #1a1a2e;
+            --bg-gradient-end: #16213e;
+            --app-bg: #1e1e2f;
+            --header-border: #bb86fc;
+            --text-primary: #e0e0e0;
+            --bubble-user-bg: linear-gradient(135deg, #bb86fc, #03dac6);
+            --bubble-user-text: #1a1a1a;
+            --bubble-assistant-bg: #2d2d44;
+            --bubble-assistant-border: #44445a;
+            --input-bg: #2d2d44;
+            --input-border: #bb86fc;
+            --sidebar-bg: #1e1e2f;
+            --history-item-bg: #2d2d44;
+            --timestamp-color: #a0a0b0;
+        }
+
+        /* ==================== ANGEL MODE ==================== */
+        body.angel-mode {
+            --bg-gradient-start: #fff8e1;
+            --bg-gradient-end: #ffecb3;
+            --app-bg: #fffde7;
+            --header-border: #ffd54f;
+            --text-primary: #4a3000;
+            --bubble-user-bg: linear-gradient(135deg, #ffd54f, #fff176);
+            --bubble-user-text: #3e2a00;
+            --bubble-assistant-bg: #fff8e1;
+            --bubble-assistant-border: #ffe082;
+            --input-bg: #fffde7;
+            --input-border: #ffd54f;
+            --sidebar-bg: #fffde7;
+            --history-item-bg: #fff8e1;
+            --timestamp-color: #b8860b;
+            background: radial-gradient(ellipse at top right, #fff9c4 0%, #fff8e1 40%, #ffecb3 100%);
+        }
+
+        body.angel-mode .chat-header {
+            border-bottom-color: #ffd54f;
+            box-shadow: 0 4px 40px rgba(255, 213, 79, 0.4);
+        }
+
+        body.angel-mode .logo-text {
+            background: linear-gradient(120deg, #f9a825, #ffd54f, #fff176);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 0 40px rgba(255, 213, 79, 0.3);
+        }
+
+        body.angel-mode .input-wrapper {
+            border-color: #ffd54f;
+            background: #fffde7;
+            box-shadow: 0 0 20px rgba(255, 213, 79, 0.3);
+        }
+
+        body.angel-mode .send-btn {
+            background: linear-gradient(135deg, #ffd54f, #ffb300);
+            box-shadow: 0 2px 20px rgba(255, 213, 79, 0.5);
+        }
+
+        body.angel-mode .model-badge {
+            background: rgba(255, 213, 79, 0.25);
+            color: #f57f17;
+            border: 1px solid #ffd54f;
+            box-shadow: 0 0 20px rgba(255, 213, 79, 0.3);
+        }
+
+        body.angel-mode .menu-history-btn,
+        body.angel-mode .theme-toggle-btn,
+        body.angel-mode .bgm-toggle-btn,
+        body.angel-mode .setting-key-btn,
+        body.angel-mode .btn-leafcy {
+            background: rgba(255, 213, 79, 0.2);
+            border-color: #ffd54f;
+            color: #f57f17;
+        }
+        body.angel-mode .menu-history-btn:hover,
+        body.angel-mode .theme-toggle-btn:hover,
+        body.angel-mode .bgm-toggle-btn:hover,
+        body.angel-mode .setting-key-btn:hover,
+        body.angel-mode .btn-leafcy:hover {
+            background: rgba(255, 213, 79, 0.4);
+        }
+
+        body.angel-mode .user .avatar {
+            background: linear-gradient(135deg, #ffd54f, #fff176);
+        }
+        body.angel-mode .user .avatar i {
+            color: #4a3000;
+        }
+
+        body.angel-mode .user .bubble {
+            background: linear-gradient(135deg, #ffd54f, #fff176);
+            color: #3e2a00;
+        }
+
+        body.angel-mode .assistant .bubble {
+            background: #fffde7;
+            border-color: #ffe082;
+        }
+
+        body.angel-mode .bubble {
+            color: #4a3000;
+        }
+
+        body.angel-mode .timestamp {
+            color: #b8860b;
+        }
+
+        body.angel-mode .bottom-info-text {
+            color: #b8860b;
+        }
+
+        body.angel-mode .chat-messages::-webkit-scrollbar-thumb {
+            background: #ffd54f;
+        }
+
+        body.angel-mode .sidebar {
+            border-right-color: #ffd54f;
+        }
+        body.angel-mode .sidebar-header {
+            border-bottom-color: #ffd54f;
+        }
+        body.angel-mode .sidebar-header h3 {
+            color: #f57f17;
+        }
+        body.angel-mode .history-item {
+            border-color: #ffe082;
+            background: #fffde7;
+        }
+        body.angel-mode .history-item:hover {
+            background: #fff8e1;
+        }
+        body.angel-mode .history-item.active {
+            background: linear-gradient(135deg, #ffd54f, #fff176);
+            border-color: #ffd54f;
+            color: #4a3000;
+        }
+        body.angel-mode .history-item.active .history-preview {
+            color: #4a3000;
+        }
+        body.angel-mode .history-item.active .history-title-text {
+            color: #4a3000;
+        }
+        body.angel-mode .history-item.active .history-time {
+            color: #6d4c00;
+        }
+        body.angel-mode .search-box {
+            border-color: #ffd54f;
+            background: #fffde7;
+        }
+        body.angel-mode .search-box i {
+            color: #f57f17;
+        }
+        body.angel-mode .new-chat-btn {
+            background: linear-gradient(135deg, #ffd54f, #ffb300);
+            color: #4a3000;
+        }
+        body.angel-mode .edit-modal h4 {
+            color: #f57f17;
+        }
+        body.angel-mode .edit-modal input {
+            border-color: #ffd54f;
+            background: #fffde7;
+            color: #4a3000;
+        }
+        body.angel-mode .save-edit {
+            background: #ffd54f;
+            color: #4a3000;
+        }
+        body.angel-mode .edit-pesan-modal h4 {
+            color: #f57f17;
+        }
+        body.angel-mode .edit-pesan-modal textarea {
+            border-color: #ffd54f;
+            background: #fffde7;
+            color: #4a3000;
+        }
+        body.angel-mode .save-pesan-edit {
+            background: #ffd54f;
+            color: #4a3000;
+        }
+        body.angel-mode .api-modal-content {
+            border-color: #ffd54f;
+            background: #fffde7;
+        }
+        body.angel-mode .api-modal-content h2 {
+            color: #f57f17;
+        }
+        body.angel-mode .api-modal-content input {
+            border-color: #ffd54f;
+            background: #fffde7;
+            color: #4a3000;
+        }
+        body.angel-mode .api-modal-content button {
+            background: linear-gradient(135deg, #ffd54f, #ffb300);
+            color: #4a3000;
+        }
+        body.angel-mode .guide-text {
+            background: #fff8e1;
+        }
+        body.angel-mode .guide-text a {
+            color: #f57f17;
+        }
+        body.angel-mode .websearch-badge {
+            background: rgba(255, 213, 79, 0.25);
+            color: #f57f17;
+        }
+        body.angel-mode .typing-indicator span {
+            background: #ffd54f;
+        }
+        body.angel-mode .rate-limit-badge {
+            background: rgba(255, 213, 79, 0.2);
+            color: #f57f17;
+        }
+
+        body.angel-mode .switch-card {
+            background: linear-gradient(145deg, #ffd54f, #fff176, #ffecb3);
+            border: 2px solid #fff9c4;
+            box-shadow: 0 0 60px rgba(255, 213, 79, 0.6);
+        }
+
+        body.angel-mode .btn-stay {
+            background: rgba(255, 255, 255, 0.95);
+            color: #f57f17;
+        }
+        body.angel-mode .btn-go {
+            background: rgba(255, 213, 79, 0.3);
+            border-color: #fff9c4;
+            color: #4a3000;
+        }
+
+        body.angel-mode .leafcy-character img {
+            border-color: #ffd54f;
+            background: rgba(255, 248, 225, 0.9);
+            box-shadow: 0 0 40px rgba(255, 213, 79, 0.5);
+        }
+
+        /* ========== ANGEL GLOW OVERLAY ========== */
+        .angel-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 999;
+            background: radial-gradient(ellipse at top right, rgba(255, 255, 200, 0.5) 0%, rgba(255, 248, 225, 0.3) 40%, transparent 80%);
+            opacity: 0;
+            transition: opacity 0.8s ease;
+        }
+        body.angel-mode .angel-overlay {
+            opacity: 1;
+        }
+
+        .angel-light-burst {
+            position: fixed;
+            pointer-events: none;
+            z-index: 998;
+            opacity: 0;
+            transition: opacity 1.5s ease;
+        }
+        body.angel-mode .angel-light-burst {
+            opacity: 0.5;
+        }
+        .angel-light-burst::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(ellipse at 70% 20%, rgba(255, 255, 200, 0.6) 0%, transparent 60%);
+            border-radius: 50%;
+            filter: blur(30px);
+        }
+        .angel-light-burst-1 { top: 0; right: 0; width: 500px; height: 500px; }
+        .angel-light-burst-2 { bottom: 10%; left: 5%; width: 300px; height: 300px; transform: rotate(45deg); }
+        .angel-light-burst-3 { top: 50%; left: 30%; width: 200px; height: 200px; transform: rotate(-20deg); }
+        .angel-light-burst-4 { bottom: 30%; right: 20%; width: 250px; height: 250px; transform: rotate(15deg); }
+        .angel-light-burst-5 { top: 20%; left: 60%; width: 180px; height: 180px; transform: rotate(60deg); }
+
+        .angel-sparkle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 997;
+            font-size: 1.8rem;
+            opacity: 0;
+            transition: opacity 2s ease;
+            animation: sparkleFloat 4s ease-in-out infinite;
+        }
+        body.angel-mode .angel-sparkle {
+            opacity: 0.6;
+        }
+        @keyframes sparkleFloat {
+            0%, 100% { transform: translateY(0) scale(1); opacity: 0.3; }
+            50% { transform: translateY(-20px) scale(1.3); opacity: 0.9; }
+        }
+        .angel-sparkle-1 { top: 10%; right: 15%; }
+        .angel-sparkle-2 { bottom: 20%; left: 10%; animation-delay: 1.2s; }
+        .angel-sparkle-3 { top: 45%; right: 5%; animation-delay: 2.5s; }
+        .angel-sparkle-4 { bottom: 40%; left: 25%; animation-delay: 0.7s; }
+        .angel-sparkle-5 { top: 70%; right: 30%; animation-delay: 1.8s; }
+
+        body.angel-mode .logo-text {
+            text-shadow: 0 0 60px rgba(255, 213, 79, 0.5);
+        }
+
+        body.angel-mode .theme-toggle-btn {
+            background: rgba(255, 213, 79, 0.3) !important;
+            border-color: #ffd54f !important;
+            color: #f57f17 !important;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            transition: background 0.3s ease;
+        }
+
+        .app {
+            width: 100%;
+            max-width: 900px;
+            height: 100vh;
+            background: var(--app-bg);
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+            position: relative;
+            z-index: 1;
+            transition: background 0.3s ease;
+        }
+
+        .chat-header {
+            padding: 16px 24px;
+            background: var(--app-bg);
+            border-bottom: 1px solid var(--header-border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            position: relative;
+        }
+
+        .logo-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .logo-text {
+            font-weight: 700;
+            font-size: 1.4rem;
+            letter-spacing: -0.4px;
+            background: linear-gradient(120deg, #f06292, #4fc3f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            transition: all 0.5s ease;
+        }
+
+        body.dark-mode .logo-text {
+            background: linear-gradient(120deg, #bb86fc, #03dac6);
+            -webkit-background-clip: text;
+            background-clip: text;
+        }
+
+        .model-badge {
+            background: rgba(240, 98, 146, 0.12);
+            border-radius: 40px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #f06292;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.5s ease;
+        }
+
+        body.dark-mode .model-badge {
+            background: rgba(187, 134, 252, 0.2);
+            color: #bb86fc;
+        }
+
+        /* Web Search Badge */
+        .websearch-badge {
+            background: rgba(52, 152, 219, 0.12);
+            border-radius: 40px;
+            padding: 2px 8px;
+            font-size: 0.6rem;
+            font-weight: 500;
+            color: #3498db;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            margin-left: 8px;
+        }
+        .websearch-badge i {
+            font-size: 0.6rem;
+        }
+        
+        /* Search Notification */
+        .search-notification {
+            background: rgba(52, 152, 219, 0.9);
+            color: white;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 6px;
+            margin-left: 44px;
+            animation: fadeInOut 0.3s ease;
+            width: fit-content;
+        }
+        @keyframes fadeInOut {
+            from { opacity: 0; transform: translateY(-5px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .menu-history-btn {
+            background: rgba(240, 98, 146, 0.12);
+            border-radius: 40px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #f06292;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(240, 98, 146, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .menu-history-btn:hover {
+            background: rgba(240, 98, 146, 0.25);
+            transform: scale(1.02);
+        }
+        body.dark-mode .menu-history-btn {
+            background: rgba(187, 134, 252, 0.2);
+            color: #bb86fc;
+            border-color: rgba(187, 134, 252, 0.3);
+        }
+        body.dark-mode .menu-history-btn:hover {
+            background: rgba(187, 134, 252, 0.35);
+        }
+        
+        /* Tombol Kembali ke LeafCy - Hijau Gradasi Biru */
+        .btn-leafcy {
+            background: linear-gradient(135deg, #2ecc71, #3498db);
+            border-radius: 40px;
+            padding: 5px 14px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 2px 8px rgba(46, 204, 113, 0.3);
+        }
+        .btn-leafcy:hover {
+            transform: scale(1.03);
+            box-shadow: 0 4px 14px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #27ae60, #2980b9);
+        }
+        /* Tombol bersihkan seluruh Local Storage */
+        .btn-clear-storage {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            border-radius: 40px;
+            padding: 5px 14px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            border: none;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            box-shadow: 0 2px 8px rgba(192, 57, 43, 0.25);
+            white-space: nowrap;
+        }
+        .btn-clear-storage:hover {
+            transform: scale(1.03);
+            background: linear-gradient(135deg, #c0392b, #962d22);
+            box-shadow: 0 4px 14px rgba(192, 57, 43, 0.35);
+        }
+        .storage-clear-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 10050;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            background: rgba(0, 0, 0, 0.72);
+            backdrop-filter: blur(5px);
+        }
+        .storage-clear-overlay.active { display: flex; }
+        .storage-clear-card {
+            width: min(440px, 100%);
+            padding: 24px;
+            border-radius: 20px;
+            background: var(--card-bg, #fff);
+            color: var(--text-color, #222);
+            box-shadow: 0 18px 55px rgba(0,0,0,.35);
+            text-align: center;
+        }
+        .storage-clear-card h2 { margin: 0 0 12px; color: #d94335; font-size: 1.25rem; }
+        .storage-clear-card p { line-height: 1.55; font-size: .9rem; margin: 10px 0; }
+        .storage-clear-warning {
+            padding: 11px 13px;
+            margin: 14px 0;
+            border-radius: 12px;
+            background: rgba(231, 76, 60, .11);
+            color: #b83227;
+            font-size: .82rem;
+            text-align: left;
+        }
+        .storage-clear-actions { display: flex; gap: 10px; margin-top: 18px; }
+        .storage-clear-actions button {
+            flex: 1;
+            border: 0;
+            border-radius: 12px;
+            padding: 11px 12px;
+            cursor: pointer;
+            font-weight: 700;
+        }
+        .storage-cancel-btn { background: #e8edf0; color: #263238; }
+        .storage-confirm-btn { background: #d94335; color: #fff; }
+        .storage-clear-actions button:focus-visible, .btn-clear-storage:focus-visible {
+            outline: 3px solid #3498db;
+            outline-offset: 3px;
+        }
+        @media (max-width: 620px) {
+            .header-buttons { flex-wrap: wrap; }
+            .btn-clear-storage, .btn-leafcy { font-size: .65rem; padding: 6px 10px; }
+        }
+        
+        /* Tombol Dark Mode - sekarang bisa ditahan untuk Angel Mode */
+        .theme-toggle-btn {
+            border-radius: 40px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(240, 98, 146, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(240, 98, 146, 0.12);
+            color: #f06292;
+            user-select: none;
+            position: relative;
+            z-index: 101;
+            pointer-events: auto;
+        }
+        .theme-toggle-btn:hover {
+            transform: scale(1.02);
+            filter: brightness(0.95);
+        }
+        body.dark-mode .theme-toggle-btn {
+            background: rgba(187, 134, 252, 0.2);
+            color: #bb86fc;
+            border-color: rgba(187, 134, 252, 0.3);
+        }
+        body.dark-mode .theme-toggle-btn:hover {
+            background: rgba(187, 134, 252, 0.35);
+        }
+        
+        /* Tombol BGM */
+        .bgm-toggle-btn {
+            border-radius: 40px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(240, 98, 146, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(240, 98, 146, 0.12);
+            color: #f06292;
+        }
+        .bgm-toggle-btn.bgm-on {
+            background: rgba(46, 204, 113, 0.2);
+            border-color: #2ecc71;
+            color: #2ecc71;
+        }
+        .bgm-toggle-btn.bgm-off {
+            background: rgba(240, 98, 146, 0.12);
+            border-color: rgba(240, 98, 146, 0.3);
+            color: #f06292;
+        }
+        .bgm-toggle-btn:hover {
+            transform: scale(1.02);
+            filter: brightness(0.95);
+        }
+        
+        /* ========== STYLE SEARCH BOX ========== */
+        .search-container {
+            padding: 12px 15px;
+            border-bottom: 1px solid #fce4ec;
+        }
+        body.dark-mode .search-container {
+            border-bottom-color: #bb86fc40;
+        }
+        .search-box {
+            display: flex;
+            align-items: center;
+            background: #f5f7f5;
+            border-radius: 30px;
+            padding: 8px 15px;
+            gap: 10px;
+            border: 1px solid #f06292;
+        }
+        body.dark-mode .search-box {
+            background: #2d2d44;
+            border-color: #bb86fc;
+        }
+        .search-box i {
+            color: #f06292;
+            font-size: 14px;
+        }
+        body.dark-mode .search-box i {
+            color: #bb86fc;
+        }
+        .search-box input {
+            flex: 1;
+            border: none;
+            background: transparent;
+            outline: none;
+            font-size: 0.85rem;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-primary);
+        }
+        .search-box input::placeholder {
+            color: #9aae9a;
+        }
+        body.dark-mode .search-box input::placeholder {
+            color: #888;
+        }
+        .clear-search {
+            cursor: pointer;
+            color: #e74c3c;
+            font-size: 12px;
+            display: none;
+        }
+        .clear-search.show {
+            display: block;
+        }
+        
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: -320px;
+            width: 300px;
+            height: 100%;
+            background: var(--sidebar-bg);
+            box-shadow: 2px 0 20px rgba(0,0,0,0.1);
+            z-index: 1001;
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            border-right: 2px solid #f06292;
+        }
+        body.dark-mode .sidebar {
+            border-right-color: #bb86fc;
+        }
+        .sidebar.open {
+            left: 0;
+        }
+        .sidebar-header {
+            padding: 20px;
+            border-bottom: 1px solid #f06292;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        body.dark-mode .sidebar-header {
+            border-bottom-color: #bb86fc;
+        }
+        .sidebar-header h3 {
+            color: #f06292;
+            font-size: 1.1rem;
+        }
+        body.dark-mode .sidebar-header h3 {
+            color: #bb86fc;
+        }
+        .close-sidebar {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #e74c3c;
+        }
+        .history-list {
+            flex: 1;
+            overflow-y: auto;
+            padding: 10px;
+        }
+        .history-item {
+            padding: 12px 15px;
+            margin: 5px 0;
+            background: var(--history-item-bg);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border: 1px solid #e0e8e0;
+            position: relative;
+        }
+        body.dark-mode .history-item {
+            border-color: #44445a;
+        }
+        .history-item:hover {
+            background: #fce4ec;
+            transform: translateX(5px);
+        }
+        body.dark-mode .history-item:hover {
+            background: #bb86fc30;
+        }
+        .history-item.active {
+            background: linear-gradient(135deg, #f06292, #4fc3f7);
+            color: white;
+            border-color: #f06292;
+        }
+        body.dark-mode .history-item.active {
+            background: linear-gradient(135deg, #bb86fc, #03dac6);
+            border-color: #bb86fc;
+        }
+        .history-item.active .history-preview {
+            color: white;
+        }
+        .history-title {
+            font-weight: 600;
+            font-size: 0.85rem;
+            margin-bottom: 5px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+        .history-title-text {
+            flex: 1;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+            color: var(--text-primary);
+        }
+        .history-item.active .history-title-text {
+            color: white;
+        }
+        .edit-title-btn {
+            background: none;
+            border: none;
+            color: #f06292;
+            cursor: pointer;
+            font-size: 11px;
+            opacity: 0.6;
+            transition: 0.2s;
+            padding: 2px 5px;
+            border-radius: 20px;
+        }
+        .edit-title-btn:hover {
+            opacity: 1;
+            background: rgba(240, 98, 146, 0.2);
+        }
+        .history-item.active .edit-title-btn {
+            color: white;
+        }
+        .history-preview {
+            font-size: 0.7rem;
+            color: #8a9a8a;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+        .history-time {
+            font-size: 0.6rem;
+            color: #aaa;
+            margin-top: 5px;
+        }
+        .history-item.active .history-time {
+            color: rgba(255,255,255,0.7);
+        }
+        .new-chat-btn {
+            margin: 15px;
+            padding: 10px;
+            background: linear-gradient(135deg, #f06292, #4fc3f7);
+            color: white;
+            border: none;
+            border-radius: 40px;
+            cursor: pointer;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        body.dark-mode .new-chat-btn {
+            background: linear-gradient(135deg, #bb86fc, #03dac6);
+        }
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            display: none;
+        }
+        .overlay.show {
+            display: block;
+        }
+
+        .chat-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px 20px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .chat-messages::-webkit-scrollbar {
+            width: 5px;
+        }
+        .chat-messages::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .chat-messages::-webkit-scrollbar-thumb {
+            background: #f06292;
+            border-radius: 10px;
+        }
+        body.dark-mode .chat-messages::-webkit-scrollbar-thumb {
+            background: #bb86fc;
+        }
+
+        .message {
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            max-width: 85%;
+            animation: fadeSlideUp 0.3s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            position: relative;
+        }
+
+        @keyframes fadeSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            align-self: flex-end;
+            flex-direction: row-reverse;
+        }
+
+        /* PERUBAHAN: Avatar AI menggunakan gambar logo */
+        .avatar {
+            width: 34px;
+            height: 34px;
+            border-radius: 100%;
+            background: #fce4ec;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 15px;
+            flex-shrink: 0;
+            overflow: hidden;
+            position: relative;
+            transition: all 0.5s ease;
+        }
+        .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: all 0.5s ease;
+        }
+
+        .user .avatar {
+            background: linear-gradient(135deg, #f06292, #4fc3f7);
+            color: white;
+        }
+        body.dark-mode .user .avatar {
+            background: linear-gradient(135deg, #bb86fc, #03dac6);
+        }
+        .user .avatar i {
+            color: white;
+        }
+
+        .bubble {
+            background: #f5f5f5;
+            padding: 12px 18px;
+            border-radius: 24px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            color: var(--text-primary);
+            word-wrap: break-word;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            position: relative;
+        }
+        body.dark-mode .bubble {
+            background: var(--bubble-assistant-bg);
+        }
+
+        .user .bubble {
+            background: var(--bubble-user-bg);
+            color: var(--bubble-user-text);
+            border-bottom-right-radius: 6px;
+        }
+
+        .assistant .bubble {
+            background: var(--bubble-assistant-bg);
+            border-bottom-left-radius: 6px;
+            border: 1px solid var(--bubble-assistant-border);
+        }
+
+        .delete-message-btn {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background: white;
+            border-radius: 30px;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #e74c3c;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: 0.2s;
+            border: 1px solid #ffe0e0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 12;
+        }
+        .message:hover .delete-message-btn {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .delete-message-btn:hover {
+            background: #e74c3c;
+            color: white;
+            transform: scale(1.05);
+        }
+        
+        /* Tombol Edit untuk pesan User */
+        .edit-message-btn {
+            position: absolute;
+            top: -8px;
+            left: -10px;
+            background: white;
+            border-radius: 30px;
+            width: 26px;
+            height: 26px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f06292;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            transition: 0.2s;
+            border: 1px solid #ffe0e0;
+            opacity: 0;
+            pointer-events: none;
+            z-index: 12;
+        }
+        .message.user:hover .edit-message-btn {
+            opacity: 1;
+            pointer-events: auto;
+        }
+        .edit-message-btn:hover {
+            background: linear-gradient(135deg, #f06292, #4fc3f7);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        .message-image {
+            max-width: 200px;
+            max-height: 200px;
+            border-radius: 12px;
+            margin-top: 8px;
+            cursor: pointer;
+        }
+        .image-preview-bubble {
+            background: #f0f4f0;
+            border-radius: 16px;
+            padding: 8px;
+            display: inline-block;
+        }
+        body.dark-mode .image-preview-bubble {
+            background: #2d2d44;
+        }
+
+        .timestamp {
+            font-size: 0.65rem;
+            color: var(--timestamp-color);
+            margin-top: 5px;
+            margin-left: 44px;
+        }
+        .user .timestamp {
+            text-align: right;
+            margin-right: 6px;
+        }
+
+        .input-container {
+            background: var(--app-bg);
+            border-top: 1px solid #f06292;
+            padding: 16px 20px 24px;
+            transition: background 0.3s ease, border-color 0.3s ease;
+        }
+        body.dark-mode .input-container {
+            border-top-color: #bb86fc;
+        }
+
+        /* Preview area di atas input wrapper */
+        .preview-area {
+            margin-bottom: 10px;
+            min-height: 50px;
+        }
+        .image-preview-indicator {
+            display: inline-flex;
+            align-items: center;
+            background: #fce4ec;
+            padding: 4px 12px;
+            border-radius: 40px;
+            gap: 8px;
+            font-size: 12px;
+            border: 1px solid #f06292;
+        }
+        body.dark-mode .image-preview-indicator {
+            background: #2d2d44;
+            border-color: #bb86fc;
+        }
+        .image-preview-indicator img {
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+        .image-preview-indicator .remove-preview {
+            cursor: pointer;
+            color: #e74c3c;
+            margin-left: 6px;
+        }
+
+        .input-wrapper {
+            display: flex;
+            align-items: flex-end;
+            gap: 12px;
+            background: var(--input-bg);
+            border-radius: 48px;
+            padding: 6px 6px 6px 22px;
+            border: 1px solid #f06292;
+            transition: all 0.2s;
+        }
+        body.dark-mode .input-wrapper {
+            border-color: #bb86fc;
+        }
+
+        .input-wrapper:focus-within {
+            border-color: #4fc3f7;
+            box-shadow: 0 0 0 2px rgba(79, 195, 247, 0.25);
+        }
+        body.dark-mode .input-wrapper:focus-within {
+            border-color: #03dac6;
+            box-shadow: 0 0 0 2px rgba(3, 218, 198, 0.25);
+        }
+
+        textarea {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 10px 0;
+            font-family: 'Inter', monospace;
+            font-size: 0.95rem;
+            color: var(--text-primary);
+            resize: none;
+            outline: none;
+            max-height: 130px;
+        }
+
+        textarea::placeholder {
+            color: #9aae9a;
+        }
+        body.dark-mode textarea::placeholder {
+            color: #888;
+        }
+
+        .upload-btn {
+            background: rgba(240, 98, 146, 0.15);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f06292;
+            font-size: 20px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        body.dark-mode .upload-btn {
+            background: rgba(187, 134, 252, 0.2);
+            color: #bb86fc;
+        }
+        .upload-btn:hover {
+            background: rgba(240, 98, 146, 0.3);
+            transform: scale(1.02);
+        }
+        
+        #fileInput {
+            display: none;
+        }
+
+        .send-btn {
+            background: linear-gradient(135deg, #f06292, #4fc3f7);
+            border: none;
+            width: 44px;
+            height: 44px;
+            border-radius: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        body.dark-mode .send-btn {
+            background: linear-gradient(135deg, #bb86fc, #03dac6);
+        }
+
+        .send-btn:hover {
+            transform: scale(1.02);
+            opacity: 0.9;
+        }
+
+        .bottom-info-text {
+            font-size: 11px;
+            color: var(--timestamp-color);
+        }
+        .header-buttons {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        
+        @media (max-width: 600px) {
+            .message { max-width: 92%; }
+            .sidebar { width: 280px; }
+        }
+
+        .message-fade-out {
+            animation: fadeOut 0.2s ease forwards;
+        }
+        @keyframes fadeOut {
+            to { opacity: 0; transform: scale(0.95); display: none; }
+        }
+        .typing-indicator span {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #f06292;
+            margin: 0 2px;
+            animation: typing 1.4s infinite;
+        }
+        body.dark-mode .typing-indicator span {
+            background: #bb86fc;
+        }
+        .typing-indicator span:nth-child(2) { animation-delay: 0.2s; }
+        .typing-indicator span:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes typing {
+            0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+            30% { transform: translateY(-6px); opacity: 1; }
+        }
+        .welcome-message {
+            text-align: center;
+            color: var(--timestamp-color);
+            margin: 20px 0;
+        }
+
+        /* Modal API Key */
+        .api-modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            z-index: 2000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(4px);
+        }
+        .api-modal-content {
+            background: var(--app-bg);
+            max-width: 450px;
+            width: 90%;
+            border-radius: 28px;
+            padding: 28px 24px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            border: 1px solid #f06292;
+        }
+        body.dark-mode .api-modal-content {
+            border-color: #bb86fc;
+        }
+        .api-modal-content h2 {
+            color: #f06292;
+            margin-bottom: 12px;
+        }
+        body.dark-mode .api-modal-content h2 {
+            color: #bb86fc;
+        }
+        .api-modal-content input {
+            width: 100%;
+            padding: 14px 16px;
+            margin: 20px 0;
+            border: 2px solid #fce4ec;
+            border-radius: 40px;
+            font-size: 0.9rem;
+            outline: none;
+            transition: 0.2s;
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        body.dark-mode .api-modal-content input {
+            border-color: #bb86fc40;
+        }
+        .api-modal-content input:focus {
+            border-color: #f06292;
+        }
+        body.dark-mode .api-modal-content input:focus {
+            border-color: #bb86fc;
+        }
+        .api-modal-content button {
+            background: linear-gradient(135deg, #f06292, #4fc3f7);
+            border: none;
+            padding: 12px 28px;
+            border-radius: 40px;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+        body.dark-mode .api-modal-content button {
+            background: linear-gradient(135deg, #bb86fc, #03dac6);
+        }
+        .guide-text {
+            font-size: 0.75rem;
+            color: var(--timestamp-color);
+            margin-top: 16px;
+            text-align: left;
+            background: #f9f9f9;
+            padding: 12px;
+            border-radius: 16px;
+        }
+        body.dark-mode .guide-text {
+            background: #2d2d44;
+        }
+        .guide-text a {
+            color: #f06292;
+        }
+        body.dark-mode .guide-text a {
+            color: #bb86fc;
+        }
+        .setting-key-btn {
+            background: rgba(240, 98, 146, 0.12);
+            border-radius: 40px;
+            padding: 5px 12px;
+            font-size: 0.7rem;
+            font-weight: 500;
+            color: #f06292;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: all 0.2s ease;
+            border: 1px solid rgba(240, 98, 146, 0.3);
+        }
+        .setting-key-btn:hover {
+            background: rgba(240, 98, 146, 0.25);
+            transform: scale(1.02);
+        }
+        body.dark-mode .setting-key-btn {
+            background: rgba(187, 134, 252, 0.2);
+            color: #bb86fc;
+            border-color: rgba(187, 134, 252, 0.3);
+        }
+        body.dark-mode .setting-key-btn:hover {
+            background: rgba(187, 134, 252, 0.35);
+        }
+        
+        /* Modal edit nama chat */
+        .edit-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .edit-modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .edit-modal {
+            background: var(--app-bg);
+            border-radius: 28px;
+            padding: 25px;
+            width: 90%;
+            max-width: 320px;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+        }
+        .edit-modal h4 {
+            margin-bottom: 15px;
+            color: #f06292;
+        }
+        body.dark-mode .edit-modal h4 {
+            color: #bb86fc;
+        }
+        .edit-modal input {
+            width: 100%;
+            padding: 12px;
+            border-radius: 60px;
+            border: 1px solid #f06292;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 20px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        body.dark-mode .edit-modal input {
+            border-color: #bb86fc;
+        }
+        .edit-modal-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .edit-modal-buttons button {
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .save-edit {
+            background: #f06292;
+            color: white;
+        }
+        body.dark-mode .save-edit {
+            background: #bb86fc;
+        }
+        .cancel-edit {
+            background: #ecf0f1;
+            color: #7f8c8d;
+        }
+        
+        /* Modal edit pesan user */
+        .edit-pesan-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 3000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+        }
+        .edit-pesan-modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .edit-pesan-modal {
+            background: var(--app-bg);
+            border-radius: 28px;
+            padding: 25px;
+            width: 90%;
+            max-width: 350px;
+            text-align: center;
+            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+        }
+        .edit-pesan-modal h4 {
+            margin-bottom: 15px;
+            color: #f06292;
+        }
+        body.dark-mode .edit-pesan-modal h4 {
+            color: #bb86fc;
+        }
+        .edit-pesan-modal textarea {
+            width: 100%;
+            padding: 12px;
+            border-radius: 20px;
+            border: 1px solid #f06292;
+            outline: none;
+            font-family: 'Inter', sans-serif;
+            margin-bottom: 20px;
+            resize: vertical;
+            min-height: 80px;
+            background: var(--input-bg);
+            color: var(--text-primary);
+        }
+        body.dark-mode .edit-pesan-modal textarea {
+            border-color: #bb86fc;
+        }
+        .edit-pesan-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+        .edit-pesan-buttons button {
+            padding: 8px 20px;
+            border-radius: 40px;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        .save-pesan-edit {
+            background: #f06292;
+            color: white;
+        }
+        body.dark-mode .save-pesan-edit {
+            background: #bb86fc;
+        }
+        .cancel-pesan-edit {
+            background: #ecf0f1;
+            color: #7f8c8d;
+        }
+
+        /* SWITCH MODAL CARD */
+        .switch-modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            z-index: 4000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            visibility: hidden;
+            opacity: 0;
+            transition: visibility 0.2s, opacity 0.2s;
+        }
+        .switch-modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .switch-card {
+            background: linear-gradient(145deg, #2ecc71, #3498db, #ffffff);
+            background-size: 200% 200%;
+            animation: gradientShift 3s ease infinite;
+            border-radius: 48px;
+            max-width: 380px;
+            width: 90%;
+            padding: 32px 24px;
+            text-align: center;
+            box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .switch-card h2 {
+            font-size: 1.8rem;
+            color: white;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.2);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        .switch-card .subtitle {
+            font-size: 1rem;
+            color: #fff9e0;
+            margin-bottom: 20px;
+            font-weight: 500;
+        }
+        .kelebihan-box {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            border-radius: 28px;
+            padding: 16px;
+            margin: 20px 0;
+            text-align: left;
+        }
+        .kelebihan-box h3 {
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .kelebihan-list {
+            list-style: none;
+            padding: 0;
+        }
+        .kelebihan-list li {
+            color: white;
+            font-size: 0.85rem;
+            margin: 8px 0;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .kelebihan-list li i {
+            width: 20px;
+            font-size: 14px;
+        }
+        .switch-buttons {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        .btn-stay {
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: #2ecc71;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-stay:hover {
+            background: white;
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .btn-go {
+            background: rgba(255, 255, 255, 0.25);
+            backdrop-filter: blur(4px);
+            border: 1px solid white;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-weight: bold;
+            color: white;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.9rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn-go:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.02);
+        }
+
+        /* ======== STYLE UNTUK CHARACTER LEAFCY - POJOK KANAN ATAS ======== */
+        .leafcy-character {
+            position: fixed;
+            top: 80px;
+            right: -200px;
+            width: 60px;
+            z-index: 500;
+            transition: right 0.6s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            pointer-events: none;
+            filter: drop-shadow(0 4px 12px rgba(0,0,0,0.2));
+        }
+        .leafcy-character img {
+            width: 100%;
+            height: auto;
+            display: block;
+            border-radius: 20px;
+            background: rgba(255,255,240,0.7);
+            backdrop-filter: blur(4px);
+            border: 2px solid #ffd966;
+            transition: all 0.5s ease;
+        }
+        .leafcy-character.show {
+            right: 20px;
+            animation: sway 0.5s ease-in-out infinite;
+            transform-origin: center bottom;
+        }
+        .leafcy-character.hide {
+            right: -200px;
+            animation: none;
+        }
+        
+        /* Animasi goyang perlahan mengikuti irama */
+        @keyframes sway {
+            0% { transform: rotate(0deg); }
+            25% { transform: rotate(3deg); }
+            75% { transform: rotate(-3deg); }
+            100% { transform: rotate(0deg); }
+        }
+
+        /* ======== ANIMASI MUSIC NOTE BERTERBANGAN ======== */
+        .floating-note {
+            position: fixed;
+            font-size: 18px;
+            pointer-events: none;
+            z-index: 1600;
+            opacity: 0;
+            animation: floatNote 1.2s ease-out forwards;
+        }
+        
+        @keyframes floatNote {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(0.8);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx, -40px), var(--ty, -60px)) scale(1.2);
+            }
+        }
+        
+        .music-note-spawner {
+            position: relative;
+            display: inline-block;
+        }
+        
+        /* Web Search Indicator pada bubble */
+        .websearch-indicator {
+            font-size: 0.65rem;
+            color: #3498db;
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            background: rgba(52, 152, 219, 0.1);
+            padding: 2px 8px;
+            border-radius: 20px;
+            margin-bottom: 6px;
+        }
+        body.dark-mode .websearch-indicator {
+            color: #5dade2;
+            background: rgba(52, 152, 219, 0.2);
+        }
+
+        /* ========== CSS TAMBAHAN UNTUK TTS ========== */
+        .speak-btn {
+            position: absolute;
+            bottom: -10px;
+            right: -10px;
+            background: linear-gradient(135deg, #f06292, #4fc3f7);
+            border: none;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            color: white;
+            cursor: pointer;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 10px rgba(240, 98, 146, 0.3);
+            opacity: 0;
+            transition: opacity 0.25s, transform 0.2s, background 0.2s;
+            z-index: 10;
+        }
+
+        .speak-btn:hover {
+            transform: scale(1.1) !important;
+            background: linear-gradient(135deg, #e8437a, #3da8d6) !important;
+        }
+
+        .speak-btn:active {
+            transform: scale(0.9) !important;
+        }
+
+        .message:hover .speak-btn {
+            opacity: 1;
+        }
+
+        #ttsBtn {
+            transition: all 0.3s;
+        }
+
+        #ttsBtn i {
+            margin-right: 4px;
+        }
+
+        @keyframes pulseTTS {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        #ttsBtn.speaking {
+            background: rgba(240, 98, 146, 0.3);
+            animation: pulseTTS 0.8s infinite;
+        }
+    </style>
+<style id="leafia-anim-css">
+/* ===== TAMPILAN BARU (hapus blok ini untuk kembali ke tampilan lama) ===== */
+.app{max-width:920px;height:100dvh}
+.chat-header{margin:10px 10px 6px;padding:10px 12px;border:1px solid var(--header-border);border-radius:24px 8px 24px 8px;gap:10px}
+.logo-icon{width:44px;height:44px;border-radius:50%;box-shadow:0 0 0 2px var(--app-bg),0 0 0 4px var(--header-border)}
+.header-buttons{width:100%;flex-wrap:nowrap;overflow-x:auto;gap:8px;padding:3px 2px;scrollbar-width:none}
+.header-buttons>*{flex:0 0 auto;min-height:34px;white-space:nowrap}
+.header-buttons>*:active,.model-badge:active,.send-btn:active{transform:scale(.9)!important}
+.chat-messages{margin:6px 10px;border-radius:8px 24px 8px 24px;background-color:var(--input-bg);background-image:radial-gradient(rgba(240,98,146,.16) 1.5px,transparent 1.5px);background-size:22px 22px}
+.bubble{border-radius:20px 20px 20px 6px;box-shadow:0 4px 14px rgba(150,40,90,.1)}
+.user .bubble{border-radius:20px 20px 6px 20px}
+.welcome-message{margin:auto;max-width:360px;text-align:center;line-height:1.7;padding:24px 18px;background:var(--app-bg);color:var(--text-primary);border:2px dashed var(--header-border);border-radius:32px 10px}
+.input-container{border-top:0;padding:8px 10px calc(12px + env(safe-area-inset-bottom))}
+.input-wrapper{border-width:2px}
+.sidebar{border-radius:0 28px 28px 0}
+.history-item{border-radius:18px 6px}
+
+/* Kontainer partikel */
+        #shatterLayer {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 99999;
+            overflow: hidden;
+            /* GPU layer untuk smooth rendering */
+            transform: translateZ(0);
+            backface-visibility: hidden;
+            contain: strict;
+        }
+        
+        /* Partikel individual - versi ringan */
+        .shard {
+            position: absolute;
+            pointer-events: none;
+            will-change: transform, opacity;
+            transform-origin: 50% 50%;
+            border-radius: 4px;
+            overflow: hidden;
+            /* GPU acceleration */
+            transform: translate3d(0, 0, 0);
+            backface-visibility: hidden;
+            -webkit-backface-visibility: hidden;
+            /* Tidak pakai box-shadow (mahal untuk GPU HP kentang) */
+        }
+        
+        /* Saat website masuk - elemen asli tersembunyi dulu */
+        body.entering .app,
+        body.entering .leafcy-character {
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+        
+        /* Saat website keluar - UI memudar dengan halus */
+        body.exiting .app,
+        body.exiting .leafcy-character,
+        body.exiting .horror-overlay,
+        body.exiting .blood-splatter,
+        body.exiting .blood-drip {
+            opacity: 0;
+            transition: opacity 0.3s ease 0.35s;
+        }
+        
+        /* Partikel keluar - smooth, tanpa patah */
+        @keyframes shardFlyOut {
+            0% {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(var(--dx, 100vw), var(--dy, -100vh), 0) rotate(var(--r2, 720deg)) scale(0.2);
+                opacity: 0;
+            }
+        }
+        
+        /* Partikel masuk - smooth assemble */
+        @keyframes shardFlyIn {
+            0% {
+                transform: translate3d(var(--sx, -100vw), var(--sy, -100vh), 0) rotate(var(--sr, -720deg)) scale(0.3);
+                opacity: 0;
+            }
+            60% {
+                opacity: 1;
+            }
+            100% {
+                transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+                opacity: 1;
+            }
+        }
+        
+        /* Flash efek saat hancur - lebih halus */
+        .shatter-flash {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(240,98,146,0.45), transparent 70%);
+            z-index: 99998;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateZ(0);
+            animation: shatterFlashAnim 0.6s ease-out forwards;
+        }
+        @keyframes shatterFlashAnim {
+            0% { opacity: 0; }
+            35% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+        
+        /* Flash efek saat masuk - lebih halus */
+        .assemble-flash {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle at center, rgba(240,98,146,0.35), transparent 70%);
+            z-index: 99998;
+            pointer-events: none;
+            opacity: 0;
+            transform: translateZ(0);
+            animation: assembleFlashAnim 0.7s ease-out 1.0s forwards;
+        }
+        @keyframes assembleFlashAnim {
+            0% { opacity: 0; }
+            40% { opacity: 1; }
+            100% { opacity: 0; }
+        }
+
+        .header-buttons>*:active,.model-badge:active,.send-btn:active{transform:scale(.9)!important}
+/* ===== ANIMASI ===== */
+.message{animation:none}
+.message.kirim{animation:kirim .55s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes kirim{from{opacity:0;transform:translate(40px,50px) scale(.5)}}
+.message.jawab{animation:jawab .5s ease-out}
+.message.jawab .bubble{animation:buka .9s ease-out}
+@keyframes jawab{from{opacity:0;transform:translateX(-24px)}}
+@keyframes buka{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.send-btn.terbang i{animation:terbang .6s ease-in}
+@keyframes terbang{45%{transform:translate(30px,-30px);opacity:0}46%{transform:translate(-24px,24px);opacity:0}}
+#typingMsg .typing-indicator::after{content:' Leafia lagi mikir… 🐾';font-size:.8rem;margin-left:6px}
+#typingMsg .avatar{animation:mikir .9s ease-in-out infinite}
+@keyframes mikir{50%{transform:translateY(-7px) rotate(12deg)}}
+
+.sidebar.open .history-item{animation:geser .4s ease both}
+.sidebar.open .history-item:nth-child(2){animation-delay:.07s}
+.sidebar.open .history-item:nth-child(3){animation-delay:.14s}
+.sidebar.open .history-item:nth-child(n+4){animation-delay:.21s}
+@keyframes geser{from{opacity:0;transform:translateX(-50px)}}
+.custom-popup-overlay.active .popup-container{animation:mahkota .6s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes mahkota{from{transform:translateY(-70vh) rotate(-12deg)}}
+.donation-modal-overlay.active .donation-card{animation:hati .7s ease}
+@keyframes hati{0%{transform:scale(.2)}50%{transform:scale(1.08)}70%{transform:scale(.96)}}
+.switch-modal-overlay.active .switch-modal-card,.edit-modal-overlay.active .edit-modal,.edit-pesan-modal-overlay.active .edit-pesan-modal{animation:kirim .45s ease}
+.riak{position:fixed;width:20px;height:20px;margin:-10px;border-radius:50%;border:3px solid #f06292;pointer-events:none;z-index:6000;animation:riak .6s ease-out forwards}
+@keyframes riak{to{transform:scale(5);opacity:0}}
+
+/* Bulan / matahari terbit, dan mode seram */
+.langit{position:fixed;inset:0;z-index:5000;pointer-events:none;overflow:hidden;animation:langit 1.8s ease both}
+.langit b{position:absolute;left:50%;bottom:-130px;width:110px;height:110px;margin-left:-55px;border-radius:50%;animation:terbit 1.8s cubic-bezier(.3,.6,.3,1) both}
+.langit.bulan{background:linear-gradient(rgba(8,24,22,.85),rgba(20,60,45,.5))}
+.langit.bulan b{box-shadow:inset -28px 10px 0 #fff3b0;filter:drop-shadow(0 0 18px #fff3b0)}
+.langit.matahari{background:linear-gradient(rgba(135,206,250,.5),rgba(255,190,90,.75))}
+.langit.matahari b{background:#ffd23f;box-shadow:0 0 0 18px rgba(255,210,63,.35),0 0 80px 40px #ffb347}
+.langit.seram{background:radial-gradient(circle,rgba(90,0,0,.55),#120000);animation:langit 1.8s,kedip .18s 6}
+.langit.seram b{background:radial-gradient(circle,#ff2a2a,#5c0000 70%);box-shadow:0 0 90px 30px #900}
+.langit.seram::after{content:'👁️  👁️';position:absolute;top:28%;width:100%;text-align:center;font-size:3rem;white-space:pre}
+@keyframes terbit{to{bottom:62%}}
+@keyframes langit{0%,100%{opacity:0}20%,75%{opacity:1}}
+@keyframes kedip{50%{filter:brightness(2)}}
+
+/* Penghapus */
+.dihapus .bubble{animation:hapus 1.4s linear forwards}
+@keyframes hapus{to{clip-path:inset(0 0 0 100%)}}
+.dihapus{transition:opacity .3s .3s}
+.penghapus{position:absolute;top:50%;left:0;width:26px;height:38px;margin:-19px 0 0 -13px;border-radius:6px;background:linear-gradient(#ff8fab 62%,#4a90d9 62%);box-shadow:0 4px 10px rgba(0,0,0,.3);z-index:20;animation:gosok 1.4s linear forwards}
+@keyframes gosok{0%{left:0;transform:rotate(-20deg)}20%{transform:translateY(-10px) rotate(20deg)}40%{transform:translateY(10px) rotate(-20deg)}60%{transform:translateY(-10px) rotate(20deg)}80%{transform:translateY(10px) rotate(-20deg)}100%{left:100%}}
+.history-item.dihapus{animation:hapus 1.4s linear forwards}
+/* ===== CARD KODE ===== */
+.code-card{margin:10px 0;border-radius:12px;overflow:hidden;background:#fff;border:1px solid #f8bbd0;text-align:left}
+.code-card-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 8px 6px 12px;background:#fce4ec;color:#ad1457;font-size:.78rem}
+.code-copy-btn{border:0;border-radius:8px;padding:6px 12px;background:#f06292;color:#fff;font-weight:700;font-size:.78rem;cursor:pointer}
+.code-card pre{margin:0;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:4}
+.code-card code{font-family:Consolas,Menlo,monospace;font-size:.82rem;line-height:1.55;color:#4a1530;user-select:text;-webkit-user-select:text}
+.code-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.code-tab,.code-full-btn{border:1px solid #f48fb1;border-radius:8px;padding:5px 10px;background:transparent;color:#ad1457;font-weight:700;font-size:.78rem;cursor:pointer}
+.code-tab.aktif{background:#f06292;color:#fff}
+.code-copy-btn[hidden],.code-full-btn[hidden],.code-card pre[hidden],.code-preview[hidden]{display:none}
+.code-preview{display:block;width:100%;height:340px;border:0;background:#fff}
+.code-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;background:#fff}
+.code-overlay .code-full-btn{align-self:flex-end;margin:8px;padding:8px 14px}
+.code-overlay .code-preview{flex:1;height:auto;min-height:0}
+.message:has(.code-card){width:85%}
+.message:has(.code-card)>div:last-of-type{flex:1;min-width:0}
+.assistant-message-wrapper .message:has(.code-card){width:100%}
+body.dark-mode .code-card{background:#2a1420;border-color:#6d3550}
+body.dark-mode .code-card-head,body.dark-mode .code-overlay{background:#3b1c2d;color:#f8bbd0}
+body.dark-mode .code-card code{color:#ffe4ef}
+body.dark-mode .code-tab:not(.aktif),body.dark-mode .code-full-btn{color:#f8bbd0}
+.angel-descent{position:fixed;inset:0;z-index:100000;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(255,250,220,.96),rgba(248,187,208,.9));animation:angelScene 4s ease both;overflow:hidden}
+.angel-descent svg{width:min(96vw,520px);height:auto;overflow:visible;filter:drop-shadow(0 0 22px #ffd54f);animation:angelTurun 1s ease-out both}
+.angel-descent .sayap{transform-box:view-box;transform-origin:150px 155px;animation:angelKepak 1.1s ease-in-out 1.1s both}
+.angel-descent .ekor{transform-box:view-box;transform-origin:195px 248px;animation:angelEkor 1s ease-in-out infinite alternate}
+@keyframes angelEkor{from{transform:rotate(-7deg)}to{transform:rotate(9deg)}}
+.angel-descent .bulu{position:absolute;left:50%;top:45%;height:36px;border-radius:100% 0 100% 0;background:linear-gradient(135deg,#fff 46%,#f8bbd0 50%,#fff 54%);box-shadow:0 0 8px #ffd54f;opacity:0;animation:angelBulu 1.8s ease-out forwards}
+@keyframes angelBulu{0%{opacity:1;transform:translate(0,0)}80%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 18vh)) rotate(var(--r))}}
+@keyframes angelScene{0%{opacity:0}12%,80%{opacity:1}100%{opacity:0}}
+@keyframes angelTurun{from{opacity:0;transform:translateY(-50vh) scale(.6)}}
+@keyframes angelKepak{0%,100%{transform:rotate(0) scaleX(1)}35%{transform:rotate(24deg) scaleX(.82)}70%{transform:rotate(-24deg) scaleX(1.08)}}
+</style>
+</head>
+<body>
+<!-- ==================== ANGEL MODE OVERLAY & EFFECTS ==================== -->
+<div class="angel-overlay" id="angelOverlay"></div>
+<div class="angel-light-burst angel-light-burst-1"></div>
+<div class="angel-light-burst angel-light-burst-2"></div>
+<div class="angel-light-burst angel-light-burst-3"></div>
+<div class="angel-light-burst angel-light-burst-4"></div>
+<div class="angel-light-burst angel-light-burst-5"></div>
+
+<div class="app">
+    <div class="chat-header">
+        <div class="logo-area">
+            <div class="logo-icon" id="leafiaLogo">
+                <img src="leafia.png" alt="Logo" id="logoImg" onerror="this.src='https://via.placeholder.com/36x36/f06292/ffffff?text=Leaf'">
+            </div>
+            <div class="logo-text" id="logoText">Leafia AI</div>
+            <div class="model-badge" id="modelBadge"><i class="fas fa-charging-station"></i>Zyrion (Vanilla-Leaf v2)</div>
+        </div>
+        <div class="header-buttons">
+            <!-- TOMBOL TTS AKAN MUNCUL OTOMATIS LEWAT JS DI SINI -->
+            <div id="menuHistoryBtn" class="menu-history-btn"><i class="fas fa-history"></i> Riwayat</div>
+            <div id="apiGuideBtn" class="setting-key-btn"><i class="fas fa-key"></i> Ganti API Key</div>
+            <div id="bgmToggleBtn" class="bgm-toggle-btn bgm-off"><i class="fas fa-music"></i> BGM Off</div>
+            <div id="themeToggleBtn" class="theme-toggle-btn"><i class="fas fa-moon"></i> Dark Mode</div>
+            <button id="leafcySwitchBtn" class="btn-leafcy"><i class="fas fa-leaf"></i> Switch Ke LeafCy [LIMITED]</button>
+            <button id="clearAllStorageBtn" class="btn-clear-storage" type="button" title="Hapus seluruh Local Storage untuk origin ini"><i class="fas fa-trash-alt"></i> Bersihkan Local Storage</button>
+        </div>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+        <div class="welcome-message" id="welcomeMsg">
+            <i class="fas fa-seedling" style="font-size: 32px; margin-bottom: 10px; display: block; opacity: 0.7; color: #f06292;"></i>
+            Leafia with Gemma 4 31B (Free)<br>🎯 Free Multimodal | Bisa Baca Gambar! 📷<br>
+            <span class="websearch-badge"><i class="fas fa-globe"></i> Web Search Aktif </span>
+        </div>
+    </div>
+
+    <div class="input-container">
+        <div class="preview-area" id="previewArea"></div>
+        
+        <div class="input-wrapper">
+            <textarea id="chatInput" rows="1" placeholder="Tanya apa saja... AI akan merespon, jika tidak tahu akan mencari di internet!" aria-label="Chat"></textarea>
+            <input type="file" id="fileInput" accept="image/*">
+            <button class="upload-btn" id="uploadBtn"><i class="fas fa-image"></i></button>
+            <button class="send-btn" id="sendBtn"><i class="fas fa-paper-plane"></i></button>
+        </div>
+        <div style="display: flex; justify-content: space-between; margin-top: 8px; padding: 0 10px;">
+            <div class="bottom-info-text"><i class="fas fa-microchip"></i> model: google/gemma-4-31b-it (Free)</div>
+            <div class="bottom-info-text"><i class="fas fa-database"></i> Hapus/Hover | ✏️ Edit pesan user | AI tetap ingat konteks | 🔍 Web Search</div>
+        </div>
+    </div>
+</div>
+
+<!-- Karakter LeafCy -->
+<div id="leafcyChar" class="leafcy-character">
+    <img src="leafcy.png" alt="LeafCy" id="leafcyCharImg" onerror="this.src='https://via.placeholder.com/100x100/2ecc71/ffffff?text=LeafCy'">
+</div>
+
+<div class="overlay" id="overlay"></div>
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <h3><i class="fas fa-history"></i> Riwayat Chat</h3>
+        <button class="close-sidebar" id="closeSidebar"><i class="fas fa-times"></i></button>
+    </div>
+    <div class="search-container">
+        <div class="search-box">
+            <i class="fas fa-search"></i>
+            <input type="text" id="searchHistoryInput" placeholder="Cari percakapan...">
+            <i class="fas fa-times clear-search" id="clearSearchBtn"></i>
+        </div>
+    </div>
+    <div class="history-list" id="historyList"></div>
+    <button class="new-chat-btn" id="newChatBtn"><i class="fas fa-plus-circle"></i> Chat Baru</button>
+</div>
+
+<!-- MODAL EDIT NAMA CHAT -->
+<div id="editModal" class="edit-modal-overlay">
+    <div class="edit-modal">
+        <h4><i class="fas fa-edit"></i> Edit Nama Chat</h4>
+        <input type="text" id="editChatNameInput" placeholder="Masukkan nama baru" maxlength="50">
+        <div class="edit-modal-buttons">
+            <button class="save-edit" id="saveEditBtn">Simpan</button>
+            <button class="cancel-edit" id="cancelEditBtn">Batal</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDIT PESAN USER -->
+<div id="editPesanModal" class="edit-pesan-modal-overlay">
+    <div class="edit-pesan-modal">
+        <h4><i class="fas fa-pencil-alt"></i> Edit Pesan</h4>
+        <textarea id="editPesanInput" placeholder="Edit pesanmu di sini..." rows="3"></textarea>
+        <div class="edit-pesan-buttons">
+            <button class="save-pesan-edit" id="savePesanEditBtn">Simpan & Kirim Ulang</button>
+            <button class="cancel-pesan-edit" id="cancelPesanEditBtn">Batal</button>
+        </div>
+    </div>
+</div>
+
+<!-- SWITCH MODAL CARD -->
+<div id="switchModal" class="switch-modal-overlay">
+    <div class="switch-card">
+        <h2><i class="fas fa-question-circle"></i> Kamu Mau Kemana?😣</h2>
+        <div class="subtitle">✨ Kelebihan LeafCy ✨</div>
+        <div class="kelebihan-box">
+            <ul class="kelebihan-list">
+                <li><i class="fas fa-database"></i> Lebih Terupdate Pengetahuannya</li>
+                <li><i class="fas fa-server"></i> Langsung Terhubung Ke Server Utama</li>
+                <li><i class="fas fa-key"></i> Ga Perlu Input Manual Key API</li>
+                <li><i class="fas fa-brain"></i> Berpikir Secara Mendalam Dan Ceria</li>
+            </ul>
+        </div>
+        <div class="switch-buttons">
+            <button id="stayBtn" class="btn-stay"><i class="fas fa-smile-wink"></i> Hehe, Pilihan Yang Tepat 😆</button>
+            <button id="goBtn" class="btn-go"><i class="fas fa-leaf"></i> Yaudah Gapapa, Nanti Balik Lagi Yah🥺</button>
+        </div>
+    </div>
+</div>
+
+<!-- KONFIRMASI BERSIHKAN SELURUH LOCAL STORAGE -->
+<div id="storageClearModal" class="storage-clear-overlay" role="dialog" aria-modal="true" aria-labelledby="storageClearTitle">
+    <div class="storage-clear-card">
+        <h2 id="storageClearTitle"><i class="fas fa-exclamation-triangle"></i> Bersihkan Seluruh Local Storage?</h2>
+        <p>Tindakan ini akan menghapus <strong>semua data Local Storage</strong> yang tersimpan untuk alamat situs (origin) ini, termasuk data Leafia yang terlihat maupun tersembunyi.</p>
+        <div class="storage-clear-warning"><strong>Perhatian:</strong> Local Storage berlaku untuk seluruh tab pada origin/domain yang sama,jika Antum memilih untuk dihapus,maka seluruh Pesan yang Antum Bangun dari awal sampai akhir akan hilang...PASTIKAN MENGGUNAKANNYA DENGAN BIJAK!</div>
+        <p>Tindakan ini tidak bisa dibatalkan.</p>
+        <div class="storage-clear-actions">
+            <button id="cancelStorageClearBtn" class="storage-cancel-btn" type="button">Batal</button>
+            <button id="confirmStorageClearBtn" class="storage-confirm-btn" type="button"><i class="fas fa-trash-alt"></i> Hapus Semuanya</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    // ==========================================
+    // ========== SEMUA KODE JS ASLI ==========
+    // ==========================================
+
+    const ANOMAN_CHAT_URL = "https://api.anoman.io/v1/chat/completions";
+    const ANOMAN_IMAGE_URL = "https://api.anoman.io/v1/images/generations";
+    const CHAT_MODEL = "gpt-6-luna-pro";
+    const IMAGE_MODEL = "flux-schnell";
+    let currentModel = CHAT_MODEL;
+    
+    const TAVILY_API_KEY = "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";
+    const TAVILY_API_URL = "https://api.tavily.com/search";
+    
+    let apiKey = null;
+    
+    let chats = [];
+    let currentChatId = null;
+    
+    let searchQuery = "";
+    let editingChatId = null;
+    let editingPesanIndex = null;
+    
+    const messagesContainer = document.getElementById('chatMessages');
+    const chatInput = document.getElementById('chatInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const menuHistoryBtn = document.getElementById('menuHistoryBtn');
+    const sidebar = document.getElementById('sidebar');
+    const overlay = document.getElementById('overlay');
+    const closeSidebar = document.getElementById('closeSidebar');
+    const newChatBtn = document.getElementById('newChatBtn');
+    const historyList = document.getElementById('historyList');
+    const fileInput = document.getElementById('fileInput');
+    const uploadBtn = document.getElementById('uploadBtn');
+    const apiGuideBtn = document.getElementById('apiGuideBtn');
+    const leafcySwitchBtn = document.getElementById('leafcySwitchBtn');
+    const clearAllStorageBtn = document.getElementById('clearAllStorageBtn');
+    const storageClearModal = document.getElementById('storageClearModal');
+    const cancelStorageClearBtn = document.getElementById('cancelStorageClearBtn');
+    const confirmStorageClearBtn = document.getElementById('confirmStorageClearBtn');
+    const themeToggleBtn = document.getElementById('themeToggleBtn');
+    const previewArea = document.getElementById('previewArea');
+    
+    const bgmToggleBtn = document.getElementById('bgmToggleBtn');
+    let bgmAudio = null;
+    let isBgmPlaying = false;
+    
+    const searchInput = document.getElementById('searchHistoryInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const editModal = document.getElementById('editModal');
+    const editChatNameInput = document.getElementById('editChatNameInput');
+    const saveEditBtn = document.getElementById('saveEditBtn');
+    const cancelEditBtn = document.getElementById('cancelEditBtn');
+    
+    const editPesanModal = document.getElementById('editPesanModal');
+    const editPesanInput = document.getElementById('editPesanInput');
+    const savePesanEditBtn = document.getElementById('savePesanEditBtn');
+    const cancelPesanEditBtn = document.getElementById('cancelPesanEditBtn');
+    
+    const switchModal = document.getElementById('switchModal');
+    const stayBtn = document.getElementById('stayBtn');
+    const goBtn = document.getElementById('goBtn');
+    
+    const leafcyChar = document.getElementById('leafcyChar');
+    const leafiaLogo = document.getElementById('leafiaLogo');
+    const logoImg = document.getElementById('logoImg');
+    const leafcyCharImg = document.getElementById('leafcyCharImg');
+    
+    let pendingImageBase64 = null;
+    let currentSearchNotification = null;
+
+    // ==========================================
+    // ========== ANGEL MODE (EASTER EGG) ==========
+    // ==========================================
+    let isAngelMode = false;
+    let angelPressTimer = null;
+    const ANGEL_HOLD_MS = 3000;
+
+    // Elemen untuk Angel Mode
+    const angelOverlay = document.getElementById('angelOverlay');
+
+    // Easter egg: malaikat muncul dan mengepakkan sayap sekali sebelum Angel Mode aktif
+    let angelSedangTurun = false, angelSiap = false;
+    function playAngelDescent(selesai) {
+        angelSedangTurun = true;
+        const wing = '<path d="M150 150 C118 70 62 38 8 52 C30 66 34 78 26 88 C44 88 54 96 50 108 C66 106 78 114 76 126 C92 122 106 132 104 144 C118 138 134 144 150 166 Z"/>';
+        const scene = document.createElement('div');
+        scene.className = 'angel-descent';
+        scene.innerHTML = '<svg viewBox="0 0 320 320" aria-hidden="true">'
+            + '<g fill="#fff" stroke="#ffd54f" stroke-width="2"><g class="sayap kiri">' + wing + '</g>'
+            + '<g transform="translate(320 0) scale(-1 1)"><g class="sayap">' + wing + '</g></g></g>'
+            + '<ellipse cx="160" cy="56" rx="30" ry="8" fill="none" stroke="#ffd54f" stroke-width="6"/>'
+            + '<g class="ekor" fill="none" stroke-linecap="round"><path d="M195 248 C252 272 290 232 262 196 C248 178 268 160 282 170" stroke="#f8bbd0" stroke-width="20"/><path d="M195 248 C252 272 290 232 262 196 C248 178 268 160 282 170" stroke="#fff" stroke-width="15"/></g>'
+            + '<path d="M160 130 C135 135 130 190 108 272 Q160 292 212 272 C190 190 185 135 160 130Z" fill="#fff8fb" stroke="#f8bbd0" stroke-width="3"/>'
+            + '<circle cx="160" cy="112" r="23" fill="#ffe0c7"/>'
+            + '<path d="M137 114 Q135 87 160 88 Q185 87 183 114 Q170 98 160 100 Q150 98 137 114Z" fill="#ffd36b"/>'
+            + '<g fill="#fff" stroke="#f48fb1" stroke-width="2" stroke-linejoin="round"><path d="M139 100 L135 68 L158 90Z"/><path d="M181 100 L185 68 L162 90Z"/></g>'
+            + '<path d="M141 92 L139 77 L150 89Z M179 92 L181 77 L170 89Z" fill="#ffc1d9"/>'
+            + '<path d="M150 115 q4 4 8 0 M163 115 q4 4 8 0 M154 124 q6 4 12 0" fill="none" stroke="#8a4b3a" stroke-width="2" stroke-linecap="round"/>'
+            + '</svg>';
+        document.body.appendChild(scene);
+        // Bulu sayap berterbangan tepat saat sayap mengepak
+        setTimeout(() => {
+            for (let i = 0; i < 36; i++) {
+                const bulu = document.createElement('i');
+                const arah = i % 2 ? 1 : -1;
+                bulu.className = 'bulu';
+                bulu.style.cssText = '--x:' + arah * (15 + Math.random() * 40) + 'vw;--y:' + (Math.random() * 90 - 40) + 'vh;--r:' + arah * (120 + Math.random() * 400) + 'deg;width:' + (10 + Math.random() * 10) + 'px;animation-delay:' + Math.random() * .4 + 's';
+                scene.appendChild(bulu);
+            }
+        }, 1700);
+        // Antarmuka baru berubah setelah kepakan selesai
+        setTimeout(() => { angelSiap = true; toggleAngelMode(); angelSiap = false; angelSedangTurun = false; }, 3300);
+        setTimeout(() => scene.remove(), 4000);
+    }
+
+    function toggleAngelMode() {
+        if (angelSedangTurun && !angelSiap) return;
+        if (!isAngelMode && !angelSiap) { playAngelDescent(); return; }
+        isAngelMode = !isAngelMode;
+        
+        if (isAngelMode) {
+            // AKTIFKAN ANGEL MODE
+            document.body.classList.add('angel-mode');
+            
+            // Ubah teks tombol
+            themeToggleBtn.innerHTML = '<i class="fas fa-star"></i> Angel Mode';
+            themeToggleBtn.style.color = '#f57f17';
+            themeToggleBtn.style.borderColor = '#ffd54f';
+            themeToggleBtn.style.background = 'rgba(255, 213, 79, 0.3)';
+            
+            // Ubah gambar logo
+            logoImg.src = 'LeafiaA.png';
+            logoImg.onerror = function() { this.src = 'https://via.placeholder.com/36x36/ffd54f/ffffff?text=Angel'; };
+            
+            // Ubah gambar avatar AI (diperbarui saat render ulang)
+            document.querySelectorAll('.message.assistant .avatar img').forEach(img => {
+                img.src = 'LeafiaChA.png';
+                img.onerror = function() { this.src = 'https://via.placeholder.com/34x34/ffd54f/ffffff?text=Angel'; };
+            });
+            
+            // Ubah gambar karakter LeafCy
+            leafcyCharImg.src = 'LeafCyChD.png';
+            leafcyCharImg.onerror = function() { this.src = 'https://via.placeholder.com/100x100/ffd54f/ffffff?text=Angel'; };
+            
+            // Ganti BGM ke Shintai.mp3
+            if (bgmAudio) {
+                const wasPlaying = isBgmPlaying;
+                if (wasPlaying) bgmAudio.pause();
+                bgmAudio.src = 'Toyoki.mp3';
+                bgmAudio.load();
+                if (wasPlaying) {
+                    bgmAudio.play().catch(e => console.log("Angel BGM autoplay error:", e));
+                    // Matikan animasi duet karakter karena lagu berbeda
+                    stopLeafCyAnimationSync();
+                    stopMusicNoteAnimation();
+                    // Sembunyikan karakter LeafCy
+                    hideLeafCyCharacter();
+                }
+            }
+            
+            // Flash efek cahaya
+            const flash = document.createElement('div');
+            flash.style.cssText = 'position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(255,255,200,0.4);z-index:9999;pointer-events:none;animation:fadeOutAngelFlash 1.2s forwards;';
+            document.body.appendChild(flash);
+            setTimeout(() => flash.remove(), 1200);
+            
+            // Tambahkan efek sparkle lebih banyak
+            burstFloatingNotes(leafiaLogo, 10);
+            setTimeout(() => burstFloatingNotes(leafcyChar, 8), 300);
+            
+        } else {
+            // MATIKAN ANGEL MODE - KEMBALI KE SEMULA
+            document.body.classList.remove('angel-mode');
+            
+            // Kembalikan teks tombol sesuai mode saat ini
+            if (document.body.classList.contains('dark-mode')) {
+                themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+                themeToggleBtn.style.color = '';
+                themeToggleBtn.style.borderColor = '';
+                themeToggleBtn.style.background = '';
+            } else {
+                themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+                themeToggleBtn.style.color = '';
+                themeToggleBtn.style.borderColor = '';
+                themeToggleBtn.style.background = '';
+            }
+            
+            // Kembalikan gambar logo
+            logoImg.src = 'leafia.png';
+            logoImg.onerror = function() { this.src = 'https://via.placeholder.com/36x36/f06292/ffffff?text=Leaf'; };
+            
+            // Kembalikan gambar avatar AI
+            document.querySelectorAll('.message.assistant .avatar img').forEach(img => {
+                img.src = 'leafia1.png';
+                img.onerror = function() { this.src = 'https://via.placeholder.com/34x34/f06292/ffffff?text=Leaf'; };
+            });
+            
+            // Kembalikan gambar karakter LeafCy
+            leafcyCharImg.src = 'leafcy.png';
+            leafcyCharImg.onerror = function() { this.src = 'https://via.placeholder.com/100x100/2ecc71/ffffff?text=LeafCy'; };
+            
+            // Kembalikan BGM ke Xiao.mp3
+            if (bgmAudio) {
+                const wasPlaying = isBgmPlaying;
+                if (wasPlaying) bgmAudio.pause();
+                bgmAudio.src = 'Xiao.mp3';
+                bgmAudio.load();
+                if (wasPlaying) {
+                    bgmAudio.play().catch(e => console.log("Normal BGM autoplay error:", e));
+                    // Aktifkan kembali animasi duet karakter
+                    startLeafCyAnimationSync();
+                    startMusicNoteAnimation();
+                    startLeafCyNoteAnimation();
+                }
+            }
+        }
+    }
+
+    // Tambahkan CSS untuk animasi fade out Angel flash
+    const angelStyleSheet = document.createElement("style");
+    angelStyleSheet.textContent = `@keyframes fadeOutAngelFlash { 0% { opacity: 1; } 100% { opacity: 0; } }`;
+    document.head.appendChild(angelStyleSheet);
+
+    // Event listener untuk tombol theme toggle (hold 3 detik)
+    themeToggleBtn.addEventListener('mousedown', () => {
+        angelPressTimer = setTimeout(() => {
+            toggleAngelMode();
+            angelPressTimer = null;
+        }, ANGEL_HOLD_MS);
+    });
+    themeToggleBtn.addEventListener('mouseup', () => {
+        if (angelPressTimer) { clearTimeout(angelPressTimer); angelPressTimer = null; }
+    });
+    themeToggleBtn.addEventListener('mouseleave', () => {
+        if (angelPressTimer) { clearTimeout(angelPressTimer); angelPressTimer = null; }
+    });
+    themeToggleBtn.addEventListener('touchstart', () => {
+        angelPressTimer = setTimeout(() => {
+            toggleAngelMode();
+            angelPressTimer = null;
+        }, ANGEL_HOLD_MS);
+    });
+    themeToggleBtn.addEventListener('touchend', () => {
+        if (angelPressTimer) { clearTimeout(angelPressTimer); angelPressTimer = null; }
+    });
+    themeToggleBtn.addEventListener('touchcancel', () => {
+        if (angelPressTimer) { clearTimeout(angelPressTimer); angelPressTimer = null; }
+    });
+
+    // ==========================================
+    // ========== TTS GRATIS UNLIMITED ==========
+    // ==========================================
+
+    let isTTSEnabled = true;
+    let isTTSAutoPlay = true;
+    let currentUtterance = null;
+    let ttsVoices = [];
+
+    // ========== LOAD VOICES ==========
+    function loadTTSVoices() {
+        return new Promise((resolve) => {
+            if (window.speechSynthesis) {
+                const voices = window.speechSynthesis.getVoices();
+                if (voices.length > 0) {
+                    ttsVoices = voices;
+                    resolve(voices);
+                } else {
+                    window.speechSynthesis.onvoiceschanged = () => {
+                        ttsVoices = window.speechSynthesis.getVoices();
+                        resolve(ttsVoices);
+                    };
+                }
+            } else {
+                resolve([]);
+            }
+        });
+    }
+
+    // ========== SPEAK FUNCTION - SUARA ANAK PEREMPUAN ==========
+    function speakText(text, options = {}) {
+        if (!isTTSEnabled) return;
+        if (!window.speechSynthesis) {
+            console.warn('⚠️ Browser tidak support TTS');
+            return;
+        }
+        
+        stopSpeaking();
+        
+        let cleanText = text
+            .replace(/\*\*(.*?)\*\*/g, '$1')
+            .replace(/<br\s*\/?>/gi, ' ')
+            .replace(/\n/g, ' ')
+            .replace(/\[.*?\]\(.*?\)/g, '')
+            .replace(/[^\w\s,.!?()\-]/g, ' ')
+            .replace(/\s+/g, ' ')
+            .trim();
+        
+        if (!cleanText) return;
+        if (cleanText.length > 3000) cleanText = cleanText.substring(0, 3000) + '...';
+        
+        const utterance = new SpeechSynthesisUtterance(cleanText);
+        
+        // SETTING SUARA ANAK PEREMPUAN - LEMBUT & KALEM
+        utterance.lang = options.lang || 'id-ID';
+        utterance.rate = options.rate || 0.85;      // Sedikit lebih pelan (kalem)
+        utterance.pitch = options.pitch || 1.6;     // Nada tinggi = suara anak perempuan
+        utterance.volume = options.volume || 1;
+        
+        // ========== PILIH SUARA ANAK PEREMPUAN ==========
+        let selectedVoice = null;
+        
+        // Kata kunci untuk suara perempuan/anak perempuan
+        const girlKeywords = ['girl', 'female', 'perempuan', 'cewek', 'anak', 'child', 'kid', 'young', 'sari', 'ayu', 'indah'];
+        const idKeywords = ['id', 'indonesian', 'indonesia'];
+        
+        // 1. Cari suara Indonesia + kata kunci perempuan/anak
+        selectedVoice = ttsVoices.find(v => {
+            const name = v.name.toLowerCase();
+            const lang = v.lang.toLowerCase();
+            return (lang.includes('id') || lang.includes('ind')) && 
+                   girlKeywords.some(k => name.includes(k));
+        });
+        
+        // 2. Kalau ga ada, cari suara Indonesia apapun
+        if (!selectedVoice) {
+            selectedVoice = ttsVoices.find(v => 
+                v.lang.includes('id') || v.lang.includes('ind')
+            );
+        }
+        
+        // 3. Kalau ga ada, cari suara bahasa Inggris dengan kata kunci female/girl
+        if (!selectedVoice) {
+            selectedVoice = ttsVoices.find(v => {
+                const name = v.name.toLowerCase();
+                return girlKeywords.some(k => name.includes(k));
+            });
+        }
+        
+        // 4. Kalau ga ada, cari suara dengan pitch tinggi (ciri suara anak perempuan)
+        if (!selectedVoice && ttsVoices.length > 0) {
+            selectedVoice = ttsVoices.find(v => 
+                v.name.toLowerCase().includes('high') || 
+                v.name.toLowerCase().includes('falsetto') ||
+                v.name.toLowerCase().includes('soprano')
+            ) || ttsVoices[0];
+        }
+        
+        if (selectedVoice) {
+            utterance.voice = selectedVoice;
+            console.log('🎤 Voice anak perempuan:', selectedVoice.name, selectedVoice.lang);
+        }
+        
+        // ========== EVENT LISTENER ==========
+        utterance.onstart = () => {
+            console.log('🔊 TTS anak perempuan mulai...');
+            const ttsBtn = document.getElementById('ttsBtn');
+            if (ttsBtn) {
+                ttsBtn.innerHTML = '<i class="fas fa-volume-up" style="animation: pulseTTS 0.5s infinite;"></i> Speaking...';
+                ttsBtn.classList.add('speaking');
+            }
+        };
+        
+        utterance.onend = () => {
+            console.log('✅ TTS selesai');
+            const ttsBtn = document.getElementById('ttsBtn');
+            if (ttsBtn) {
+                ttsBtn.innerHTML = isTTSEnabled ? 
+                    '<i class="fas fa-volume-up"></i> TTS On' : 
+                    '<i class="fas fa-volume-mute"></i> TTS Off';
+                ttsBtn.classList.remove('speaking');
+            }
+        };
+        
+        utterance.onerror = (e) => {
+            console.warn('⚠️ TTS error:', e);
+            const ttsBtn = document.getElementById('ttsBtn');
+            if (ttsBtn) {
+                ttsBtn.innerHTML = isTTSEnabled ? 
+                    '<i class="fas fa-volume-up"></i> TTS On' : 
+                    '<i class="fas fa-volume-mute"></i> TTS Off';
+                ttsBtn.classList.remove('speaking');
+            }
+        };
+        
+        currentUtterance = utterance;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    function stopSpeaking() {
+        if (window.speechSynthesis) {
+            window.speechSynthesis.cancel();
+        }
+        currentUtterance = null;
+    }
+
+    // ========== TOMBOL TTS DI HEADER ==========
+    function createTTSButton() {
+        if (document.getElementById('ttsBtn')) return;
+        
+        const ttsBtn = document.createElement('button');
+        ttsBtn.id = 'ttsBtn';
+        ttsBtn.className = 'theme-toggle-btn';
+        ttsBtn.innerHTML = '<i class="fas fa-volume-up"></i> TTS On';
+        ttsBtn.style.transition = 'all 0.3s';
+        ttsBtn.title = 'Toggle suara otomatis Leafia (Ctrl+Shift+T)';
+        
+        const headerButtons = document.querySelector('.header-buttons');
+        if (headerButtons) {
+            headerButtons.insertBefore(ttsBtn, headerButtons.firstChild);
+        }
+        
+        ttsBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            isTTSAutoPlay = !isTTSAutoPlay;
+            
+            if (isTTSAutoPlay) {
+                ttsBtn.innerHTML = '<i class="fas fa-volume-up"></i> TTS On';
+                ttsBtn.style.color = '#2ecc71';
+                ttsBtn.style.borderColor = '#2ecc71';
+                speakText('Halo! Aku Leafia, suara anak perempuanku udah aktif! Nyaww~', { rate: 0.8, pitch: 1.7 });
+            } else {
+                ttsBtn.innerHTML = '<i class="fas fa-volume-mute"></i> TTS Off';
+                ttsBtn.style.color = '#e74c3c';
+                ttsBtn.style.borderColor = '#e74c3c';
+                stopSpeaking();
+            }
+        });
+        
+        return ttsBtn;
+    }
+
+    // ========== TOMBOL SPEAK DI SETIAP PESAN ==========
+    function addSpeakButtonToBubble(messageElement, content) {
+        const bubble = messageElement.querySelector('.bubble');
+        if (!bubble) return;
+        if (bubble.querySelector('.speak-btn')) return;
+        
+        const speakBtn = document.createElement('button');
+        speakBtn.className = 'speak-btn';
+        speakBtn.innerHTML = '<i class="fas fa-play"></i>';
+        speakBtn.title = 'Putar suara Leafia (anak perempuan)';
+        
+        bubble.style.position = 'relative';
+        bubble.appendChild(speakBtn);
+        
+        messageElement.addEventListener('mouseenter', () => {
+            speakBtn.style.opacity = '1';
+        });
+        messageElement.addEventListener('mouseleave', () => {
+            speakBtn.style.opacity = '0';
+        });
+        
+        // Mobile support
+        messageElement.addEventListener('touchstart', () => {
+            speakBtn.style.opacity = '1';
+        });
+        
+        speakBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const isPlaying = speakBtn.innerHTML.includes('pause');
+            if (isPlaying) {
+                stopSpeaking();
+                speakBtn.innerHTML = '<i class="fas fa-play"></i>';
+            } else {
+                speakBtn.innerHTML = '<i class="fas fa-pause"></i>';
+                speakText(content, { rate: 0.85, pitch: 1.6 });
+                setTimeout(() => {
+                    speakBtn.innerHTML = '<i class="fas fa-play"></i>';
+                }, content.length * 40 + 500);
+            }
+        });
+    }
+
+    // ==========================================
+    // ========== MODIFIKASI FUNGSI ASLI ==========
+    // ==========================================
+
+    // ========== TAVILY WEB SEARCH ==========
+    async function searchWebWithTavily(query) {
+        if (!TAVILY_API_KEY || TAVILY_API_KEY === "tvly-dev-YOUR_API_KEY_HERE") {
+            console.warn("⚠️ Tavily API Key belum diisi!");
+            return null;
+        }
+        try {
+            const response = await fetch(TAVILY_API_URL, {
+                method: "POST",
+                headers: { "Content-Type": "application/json", "Authorization": `Bearer ${TAVILY_API_KEY}` },
+                body: JSON.stringify({ query, search_depth: "basic", include_answer: true, include_raw_content: false, max_results: 5 })
+            });
+            if (!response.ok) { console.error(`Tavily API error: ${response.status}`); return null; }
+            const data = await response.json();
+            let searchResults = "";
+            if (data.answer && data.answer !== "") searchResults += `📌 Ringkasan: ${data.answer}\n\n`;
+            if (data.results && data.results.length > 0) {
+                searchResults += "🔍 Sumber Informasi:\n";
+                for (let i = 0; i < data.results.length; i++) {
+                    const result = data.results[i];
+                    searchResults += `${i+1}. ${result.title}\n   ${result.content.substring(0, 500)}${result.content.length > 500 ? '...' : ''}\n   📎 ${result.url}\n\n`;
+                }
+            }
+            return searchResults || null;
+        } catch (error) { console.error("Tavily search error:", error); return null; }
+    }
+    
+    const timeSensitiveKeywords = ["terbaru", "hari ini", "sekarang", "update", "berita", "cuaca", "harga", "real time", "live", "terkini", "baru-baru", "2026", "kemarin", "barusan", "kejadian", "peristiwa", "event", "jadwal", "hasil", "skor", "peringkat", "lowongan", "promo", "diskon", "rilis", "launching", "pemilu", "politik"];
+    
+    function needsWebSearch(userMessage) {
+        const lowerMsg = userMessage.toLowerCase();
+        for (let keyword of timeSensitiveKeywords) { if (lowerMsg.includes(keyword)) return true; }
+        if (/(tanggal|bulan|tahun|jam|waktu|pukul|hari ini|besok|kemarin)/i.test(userMessage)) return true;
+        if (/(apa|siapa|kapan|dimana|kenapa|bagaimana) (berita|kejadian|peristiwa|kabarnya)/i.test(userMessage)) return true;
+        return false;
+    }
+    
+    function showSearchNotificationOnTyping() {
+        const typingMsg = document.getElementById('typingMsg');
+        if (!typingMsg) return null;
+        if (currentSearchNotification && currentSearchNotification.parentNode) currentSearchNotification.remove();
+        const notif = document.createElement('div');
+        notif.className = 'search-notification';
+        notif.innerHTML = '<i class="fas fa-search"></i> 🔍 Mencari di web...';
+        typingMsg.insertBefore(notif, typingMsg.firstChild);
+        currentSearchNotification = notif;
+        return notif;
+    }
+    
+    function hideSearchNotification() {
+        if (currentSearchNotification && currentSearchNotification.parentNode) {
+            currentSearchNotification.remove();
+            currentSearchNotification = null;
+        }
+    }
+
+    // ========== API KEY MANAGEMENT ==========
+    function loadApiKey() {
+        const savedKey = localStorage.getItem('leafia_anoman_api_key');
+        if (savedKey) {
+            apiKey = savedKey;
+            return true;
+        }
+        return false;
+    }
+    
+    function saveApiKey(key) {
+        apiKey = key;
+        localStorage.setItem('leafia_anoman_api_key', key);
+    }
+    
+    function showApiModal(isFirstTime = false) {
+        const modal = document.createElement('div');
+        modal.className = 'api-modal';
+        modal.innerHTML = `
+            <div class="api-modal-content">
+                <h2><i class="fas fa-key"></i> ${isFirstTime ? 'Selamat Datang di Leafia AI!' : 'Ganti API Key'}</h2>
+                <p style="margin-bottom: 8px; font-size: 0.85rem;">Masukkan API Key dari Anoman AI:</p>
+                <input type="password" id="apiKeyInput" placeholder="anm-sk-..." autocomplete="off">
+                <button id="saveApiKeyBtn">${isFirstTime ? 'Mulai Mengobrol' : 'Simpan Key'}</button>
+                <div class="guide-text">
+                    <strong>📖 Cara Mendapatkan API Key (GRATIS):</strong><br>
+                    1. Buka <a href="https://app.anoman.io/dashboard/keys" target="_blank">app.anoman.io/dashboard/keys</a><br>
+                    2. Daftar/login dengan Google/Github<br>
+                    3. Buat API Key Anoman AI lalu salin key-nya<br>
+                    4. Tempelkan di atas lalu klik Simpan<br>
+                    💡 Gunakan API Key Anoman AI yang aktif.<br>
+                    🔒 Key disimpan di browser kamu secara lokal.
+                </div>
+            </div>
+        `;
+        document.body.appendChild(modal);
+        
+        const input = modal.querySelector('#apiKeyInput');
+        const saveBtn = modal.querySelector('#saveApiKeyBtn');
+        
+        saveBtn.addEventListener('click', () => {
+            const newKey = input.value.trim();
+            if (newKey) {
+                saveApiKey(newKey);
+                modal.remove();
+                if (isFirstTime) {
+                    initAppAfterKey();
+                } else {
+                    alert("✅ API Key berhasil diperbarui! Leafia siap berbicara lagi.");
+                    chatInput.disabled = false;
+                    sendBtn.disabled = false;
+                    uploadBtn.disabled = false;
+                }
+            } else {
+                alert("⚠️ Masukkan API Key terlebih dahulu!");
+            }
+        });
+        
+        input.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') saveBtn.click();
+        });
+        
+        input.focus();
+    }
+
+    // ========== FUNGSI KOMPRESI GAMBAR ==========
+    async function compressImage(file, maxSizeKB = 500, initialQuality = 0.7) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.readAsDataURL(file);
+            reader.onload = (event) => {
+                const img = new Image();
+                img.src = event.target.result;
+                img.onload = () => {
+                    let width = img.width;
+                    let height = img.height;
+                    let quality = initialQuality;
+                    
+                    const maxDimension = 1500;
+                    if (width > maxDimension || height > maxDimension) {
+                        if (width > height) {
+                            height = (height / width) * maxDimension;
+                            width = maxDimension;
+                        } else {
+                            width = (width / height) * maxDimension;
+                            height = maxDimension;
+                        }
+                    }
+                    
+                    const canvas = document.createElement('canvas');
+                    canvas.width = width;
+                    canvas.height = height;
+                    const ctx = canvas.getContext('2d');
+                    ctx.drawImage(img, 0, 0, width, height);
+                    
+                    let resultDataUrl;
+                    let currentSizeKB = Infinity;
+                    let attempts = 0;
+                    const maxAttempts = 5;
+                    
+                    const tryCompress = () => {
+                        resultDataUrl = canvas.toDataURL('image/jpeg', quality);
+                        const base64Length = resultDataUrl.length - (resultDataUrl.indexOf(',') + 1);
+                        const sizeInBytes = base64Length * 0.75;
+                        currentSizeKB = sizeInBytes / 1024;
+                        
+                        if (currentSizeKB > maxSizeKB && quality > 0.3 && attempts < maxAttempts) {
+                            quality -= 0.1;
+                            attempts++;
+                            tryCompress();
+                        } else {
+                            resolve(resultDataUrl);
+                        }
+                    };
+                    
+                    tryCompress();
+                };
+                img.onerror = () => reject(new Error('Gagal memuat gambar'));
+            };
+            reader.onerror = () => reject(new Error('Gagal membaca file'));
+        });
+    }
+
+    // ========== FUNGSI ANIMASI MUSIC NOTE ==========
+    function spawnFloatingNote(fromElement) {
+        if (!fromElement) return;
+        const rect = fromElement.getBoundingClientRect();
+        const centerX = rect.left + rect.width / 2;
+        const centerY = rect.top + rect.height / 2;
+        const notes = ['fa-music', 'fa-head-side-headphones', 'fa-drumstick-bite', 'fa-microphone-alt', 'fa-guitar'];
+        const randomNote = notes[Math.floor(Math.random() * notes.length)];
+        const noteDiv = document.createElement('div');
+        noteDiv.className = 'floating-note';
+        noteDiv.innerHTML = `<i class="fas ${randomNote}" style="color: ${Math.random() > 0.5 ? '#f06292' : '#4fc3f7'}; filter: drop-shadow(0 0 3px rgba(0,0,0,0.2));"></i>`;
+        noteDiv.style.left = centerX + 'px';
+        noteDiv.style.top = centerY + 'px';
+        const randomTx = (Math.random() - 0.5) * 80 - 40;
+        const randomTy = (Math.random() - 0.5) * 70 - 70;
+        noteDiv.style.setProperty('--tx', randomTx + 'px');
+        noteDiv.style.setProperty('--ty', randomTy + 'px');
+        document.body.appendChild(noteDiv);
+        setTimeout(() => { if (noteDiv && noteDiv.parentNode) noteDiv.remove(); }, 1200);
+    }
+    
+    function burstFloatingNotes(fromElement, count = 2) {
+        if (!fromElement) return;
+        for (let i = 0; i < count; i++) {
+            setTimeout(() => { spawnFloatingNote(fromElement); }, i * 120);
+        }
+    }
+    
+    let noteIntervalId = null, leafCyNoteIntervalId = null;
+    function startMusicNoteAnimation() {
+        if (noteIntervalId) clearInterval(noteIntervalId);
+        noteIntervalId = setInterval(() => {
+            if (isBgmPlaying && leafiaLogo) burstFloatingNotes(leafiaLogo, 2);
+        }, 1000);
+    }
+    function startLeafCyNoteAnimation() {
+        if (leafCyNoteIntervalId) clearInterval(leafCyNoteIntervalId);
+        leafCyNoteIntervalId = setInterval(() => {
+            if (isBgmPlaying && currentLeafCyState && leafcyChar && leafcyChar.classList.contains('show')) burstFloatingNotes(leafcyChar, 3);
+        }, 800);
+    }
+    function stopMusicNoteAnimation() {
+        if (noteIntervalId) { clearInterval(noteIntervalId); noteIntervalId = null; }
+        if (leafCyNoteIntervalId) { clearInterval(leafCyNoteIntervalId); leafCyNoteIntervalId = null; }
+    }
+
+    // ========== BGM & LIRIK SYNC KARAKTER ==========
+    const maleOrDuetIntervals = [{ start: 20, end: 36 }, { start: 54, end: 89 }, { start: 123, end: 192 }];
+    let animationFrameId = null, currentLeafCyState = false;
+    function showLeafCyCharacter() {
+        if (!leafcyChar || currentLeafCyState) return;
+        leafcyChar.classList.remove('hide');
+        leafcyChar.classList.add('show');
+        currentLeafCyState = true;
+        burstFloatingNotes(leafcyChar, 6);
+    }
+    function hideLeafCyCharacter() {
+        if (!leafcyChar || !currentLeafCyState) return;
+        leafcyChar.classList.remove('show');
+        leafcyChar.classList.add('hide');
+        currentLeafCyState = false;
+    }
+    function startLeafCyAnimationSync() {
+        if (!bgmAudio) return;
+        const syncLoop = () => {
+            if (!bgmAudio || !isBgmPlaying || bgmAudio.paused || bgmAudio.ended) {
+                hideLeafCyCharacter();
+                if (animationFrameId) cancelAnimationFrame(animationFrameId);
+                animationFrameId = null;
+                return;
+            }
+            const currentTime = bgmAudio.currentTime;
+            let isMaleOrDuetActive = false;
+            for (let interval of maleOrDuetIntervals) {
+                if (currentTime >= interval.start && currentTime < interval.end) { isMaleOrDuetActive = true; break; }
+            }
+            if (isMaleOrDuetActive) showLeafCyCharacter(); else hideLeafCyCharacter();
+            animationFrameId = requestAnimationFrame(syncLoop);
+        };
+        if (animationFrameId) cancelAnimationFrame(animationFrameId);
+        animationFrameId = requestAnimationFrame(syncLoop);
+    }
+    function stopLeafCyAnimationSync() {
+        if (animationFrameId) { cancelAnimationFrame(animationFrameId); animationFrameId = null; }
+        hideLeafCyCharacter();
+    }
+
+    function initBgm() {
+        bgmAudio = new Audio('Xiao.mp3');
+        bgmAudio.loop = true;
+        bgmAudio.volume = 0.5;
+        const savedBgmState = localStorage.getItem('leafia_bgm_state');
+        if (savedBgmState === 'on') enableBgm(); else disableBgm();
+    }
+    function enableBgm() {
+        if (bgmAudio) {
+            bgmAudio.play().catch(e => console.log("Autoplay diblokir browser:", e));
+            isBgmPlaying = true;
+            // Hanya jalankan animasi jika bukan Angel Mode
+            if (!isAngelMode) {
+                startLeafCyAnimationSync();
+                startMusicNoteAnimation();
+                startLeafCyNoteAnimation();
+            }
+        }
+        bgmToggleBtn.classList.remove('bgm-off');
+        bgmToggleBtn.classList.add('bgm-on');
+        bgmToggleBtn.innerHTML = '<i class="fas fa-music"></i> BGM On';
+        localStorage.setItem('leafia_bgm_state', 'on');
+    }
+    function disableBgm() {
+        if (bgmAudio) { bgmAudio.pause(); isBgmPlaying = false; stopLeafCyAnimationSync(); stopMusicNoteAnimation(); }
+        bgmToggleBtn.classList.remove('bgm-on');
+        bgmToggleBtn.classList.add('bgm-off');
+        bgmToggleBtn.innerHTML = '<i class="fas fa-music"></i> BGM Off';
+        localStorage.setItem('leafia_bgm_state', 'off');
+    }
+    function toggleBgm() {
+        if (isBgmPlaying) disableBgm(); else enableBgm();
+    }
+
+    // ========== DARK MODE ==========
+    function initTheme() {
+        const savedTheme = localStorage.getItem('leafia_theme');
+        if (savedTheme === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+        } else {
+            document.body.classList.remove('dark-mode');
+            themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+        }
+    }
+    function toggleTheme() {
+        // Jika Angel Mode aktif, jangan biarkan toggle biasa
+        if (isAngelMode || angelSedangTurun) return;
+        
+        if (document.body.classList.contains('dark-mode')) {
+            document.body.classList.remove('dark-mode');
+            localStorage.setItem('leafia_theme', 'light');
+            themeToggleBtn.innerHTML = '<i class="fas fa-moon"></i> Dark Mode';
+        } else {
+            document.body.classList.add('dark-mode');
+            localStorage.setItem('leafia_theme', 'dark');
+            themeToggleBtn.innerHTML = '<i class="fas fa-sun"></i> Light Mode';
+        }
+    }
+
+    // ========== SWITCH MODAL ==========
+    function openSwitchModal() { switchModal.classList.add('active'); }
+    function closeSwitchModal() { switchModal.classList.remove('active'); }
+    if (stayBtn) stayBtn.addEventListener('click', closeSwitchModal);
+    if (goBtn) goBtn.addEventListener('click', () => { closeSwitchModal(); hancurkanWebsite(() => { window.location.href = "index.html"; }); });
+    if (leafcySwitchBtn) leafcySwitchBtn.addEventListener('click', openSwitchModal);
+    function openStorageClearModal() {
+        if (storageClearModal) storageClearModal.classList.add('active');
+    }
+    function closeStorageClearModal() {
+        if (storageClearModal) storageClearModal.classList.remove('active');
+    }
+    if (clearAllStorageBtn) clearAllStorageBtn.addEventListener('click', openStorageClearModal);
+    if (cancelStorageClearBtn) cancelStorageClearBtn.addEventListener('click', closeStorageClearModal);
+    if (storageClearModal) storageClearModal.addEventListener('click', (event) => {
+        if (event.target === storageClearModal) closeStorageClearModal();
+    });
+    if (confirmStorageClearBtn) confirmStorageClearBtn.addEventListener('click', () => {
+        try {
+            // localStorage bersifat per-origin, sehingga seluruh key pada origin ini dihapus.
+            localStorage.clear();
+            // Muat ulang aplikasi dalam keadaan penyimpanan kosong.
+            window.location.reload();
+        } catch (error) {
+            console.error('Gagal membersihkan Local Storage:', error);
+            alert('Local Storage gagal dibersihkan. Coba periksa izin penyimpanan browser.');
+        }
+    });
+    if (bgmToggleBtn) bgmToggleBtn.addEventListener('click', toggleBgm);
+    if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+
+    // ========== FUNGSI PANGGIL ANOMAN AI ==========
+    async function getAIResponseFromAnoman(userMessage, fullConversationHistory, imageBase64 = null) {
+        let searchContext = "", usedWebSearch = false;
+        if (needsWebSearch(userMessage)) {
+            console.log("🔍 WebSearch triggered for:", userMessage);
+            showSearchNotificationOnTyping();
+            const searchResults = await searchWebWithTavily(userMessage);
+            hideSearchNotification();
+            if (searchResults && searchResults.trim() !== "") {
+                usedWebSearch = true;
+                searchContext = `\n\n[🔍 HASIL PENCARIAN WEB DARI TAVILY - INFORMASI TERBARU]:\n${searchResults}\n\nGunakan informasi di atas untuk menjawab pertanyaan user dengan akurat. JANGAN mengarang informasi jika tidak ada di hasil pencarian. Jika informasi tidak ditemukan, katakan dengan jujur bahwa kamu tidak menemukan informasi yang diminta.`;
+            } else {
+                searchContext = `\n\n[⚠️ PENCARIAN WEB GAGAL]: Saya mencoba mencari "${userMessage}" di web tetapi tidak mendapatkan hasil. Mohon maaf, coba lagi nanti ya! Nyaww~`;
+            }
+        }
+        const messagesForAPI = [];
+        let systemPrompt = "Kamu adalah Leafia, asisten cerdas, modern, hangat, Imut, Elegan, dan sangat membantu. Gunakan bahasa Yang Di mau pengguna dengan natural dan relevan. Berikan jawaban informatif, kreatif, dan akurat. Buat Dirimu Terlihat Seperti Anak Perempuan Kucing Yang Bersifat Lebih Pendiam Dan Sedikit Kalem Layaknya Anak Perempuan Usia 11 Tahun,Jawab Chat Sekalem Dan Setenang Mungkin Kayak Kurangi Tanda Seru Dan Menggunakan Titk²yang banyak agar terlihat tenang, Dan Jangan Lupakan Kata 'Nyaww' diakhir Chat, Dan Saudara Kembarmu Adalah LeafCy Yang Lebih Ceria dan Berenergi dia adalah Abang Laki-Laki kamu,jika user sedang membahas leafCy suruhlah mereka memencet tombol Switch Ke LeafCy (Limited) tepat diatas antarmuka utama agar bisa beralih dan mengobrol sepenuhnya dengan LeafCy,Dan Penciptamu Adalah Orang Yang Bernama Leafzuya yang Sering dipanggil Zuya yang Berusia 15 Tahun dan Sekarang Tanggal " + new Date().toLocaleDateString('id-ID') + ",makanan Kesukaan mu Adalah Brocoli+Tuna,Layani User Dengan Baik.";
+        if (usedWebSearch) systemPrompt += " KAMU BARU SAJA MELAKUKAN PENCARIAN WEB menggunakan Tavily. Gunakan informasi dari hasil pencarian tersebut untuk menjawab pertanyaan user dengan akurat. Jika informasi tidak ditemukan di web, katakan dengan jujur bahwa kamu tidak menemukan informasi yang diminta. JANGAN MENGARANG jawaban untuk pertanyaan yang membutuhkan data real-time!";
+        messagesForAPI.push({ role: "system", content: systemPrompt });
+        const recentHistory = [...fullConversationHistory];
+        for (let msg of recentHistory) {
+            if (msg.role === 'user') {
+                if (msg.image) {
+                    messagesForAPI.push({ role: "user", content: [{ type: "text", text: msg.content }, { type: "image_url", image_url: { url: msg.image } }] });
+                } else {
+                    messagesForAPI.push({ role: "user", content: msg.content });
+                }
+            } else if (msg.role === 'assistant') {
+                messagesForAPI.push({ role: "assistant", content: msg.content });
+            }
+        }
+        let finalUserMessage = userMessage;
+        if (searchContext) finalUserMessage = userMessage + searchContext;
+        if (imageBase64) {
+            messagesForAPI.push({ role: "user", content: [{ type: "text", text: finalUserMessage }, { type: "image_url", image_url: { url: imageBase64 } }] });
+        } else {
+            messagesForAPI.push({ role: "user", content: finalUserMessage });
+        }
+        try {
+            const response = await fetch(ANOMAN_CHAT_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${apiKey}`,
+                },
+                body: JSON.stringify({
+                    model: currentModel,
+                    messages: messagesForAPI,
+                    temperature: 0.75,
+                    max_tokens: 100000
+                })
+            });
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                if (response.status === 401 || response.status === 403) {
+                    throw new Error("API Key tidak valid atau sudah kadaluarsa. Silakan ganti API Key.");
+                }
+                throw new Error(`Error ${response.status}: ${errorData.error?.message || "Gagal terhubung ke Anoman AI"}`);
+            }
+            const data = await response.json();
+            let reply = data.choices?.[0]?.message?.content || "Maaf, saya tidak bisa memproses permintaan saat ini. Nyaww~";
+            if (usedWebSearch && !reply.toLowerCase().includes("nyaww")) reply += " Nyaww~";
+            return reply;
+        } catch (error) {
+            console.error(error);
+            if (error.message.includes("API Key tidak valid")) {
+                return `⚠️ ${error.message} Klik tombol "Ganti API Key" di pojok kanan atas untuk memasukkan key baru. Nyaww~`;
+            }
+            return `🌐 Gagal terhubung ke Anoman AI: ${error.message}. Cek koneksi atau API Key-mu. Nyaww~`;
+        }
+    }
+
+    // Target ukuran sekitar 10% dari gambar asli
+    async function compressGenerated(blob) {
+        const img = await createImageBitmap(blob);
+        const canvas = document.createElement('canvas');
+        let side = 1280, quality = 0.75, result;
+        for (let n = 0; n < 20; n++) {
+            const scale = Math.min(1, side / Math.max(img.width, img.height));
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            result = canvas.toDataURL('image/jpeg', quality);
+            if ((result.length - result.indexOf(',') - 1) * 0.75 <= blob.size * 0.1) break;
+            if (quality > 0.5) quality -= 0.1; else side = Math.round(side * 0.8);
+            if (side < 256) break;
+        }
+        return result;
+    }
+
+    async function generateImage(prompt) {
+        if (!apiKey) throw new Error("API Key tidak ditemukan");
+        try {
+            const response = await fetch(ANOMAN_IMAGE_URL, {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Authorization": `Bearer ${apiKey}`
+                },
+                body: JSON.stringify({
+                    model: IMAGE_MODEL,
+                    prompt: prompt,
+                    n: 1,
+                    response_format: "b64_json"
+                })
+            });
+            if (!response.ok) {
+                const errorData = await response.json().catch(() => ({}));
+                throw new Error(`Anoman AI image error ${response.status}: ${errorData.error?.message || errorData.message || "Gagal membuat gambar"}`);
+            }
+
+            const data = await response.json();
+            const imageItem = data.data?.[0];
+            let imageBlob = null;
+
+            // Ubah hasil generasi menjadi Blob agar bisa memakai kompresor yang
+            // sama dengan gambar/foto yang diunggah pengguna.
+            if (imageItem?.b64_json) {
+                const binary = atob(imageItem.b64_json);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                imageBlob = new Blob([bytes], { type: "image/png" });
+            } else if (imageItem?.url) {
+                const imageResponse = await fetch(imageItem.url);
+                if (!imageResponse.ok) throw new Error("Gagal mengambil gambar hasil generasi untuk dikompres");
+                imageBlob = await imageResponse.blob();
+            }
+
+            if (!imageBlob) return null;
+
+            // Hasil generasi dikompres hingga sekitar 90% lebih kecil.
+            return await compressGenerated(imageBlob);
+        } catch (err) {
+            console.error("Gagal membuat atau mengompres gambar:", err);
+            return null;
+        }
+    }
+
+    // ========== FUNGSI MANAJEMEN CHAT ==========
+    function loadChatsFromStorage() {
+        const saved = localStorage.getItem('leafia_chats');
+        if (saved) {
+            chats = JSON.parse(saved);
+            chats.forEach(chat => {
+                if (chat.messages) {
+                    chat.messages.forEach(msg => {
+                        if (msg.hidden === undefined) msg.hidden = false;
+                    });
+                    // Bersihkan pesan lama yang sebelumnya hanya disembunyikan.
+                    chat.messages = chat.messages.filter(msg => !msg.hidden);
+                } else {
+                    chat.messages = [];
+                }
+            });
+        } else { chats = []; }
+        const savedCurrentId = localStorage.getItem('leafia_current_chat');
+        if (savedCurrentId && chats.find(c => c.id === savedCurrentId)) currentChatId = savedCurrentId;
+        else if (chats.length > 0) currentChatId = chats[0].id;
+        else createNewChat();
+        renderHistoryList();
+        loadChatToUI();
+    }
+    function saveChatsToStorage() {
+        // Hanya simpan pesan yang masih ada. Pesan terhapus tidak ikut tertulis ulang.
+        chats.forEach(chat => {
+            if (Array.isArray(chat.messages)) {
+                chat.messages = chat.messages.filter(msg => !msg.hidden);
+            }
+        });
+        localStorage.setItem('leafia_chats', JSON.stringify(chats));
+        if (currentChatId && chats.some(chat => chat.id === currentChatId)) {
+            localStorage.setItem('leafia_current_chat', currentChatId);
+        } else {
+            localStorage.removeItem('leafia_current_chat');
+        }
+        renderHistoryList();
+    }
+    function createNewChat() {
+        const newChat = { id: Date.now().toString(), title: `Chat ${new Date().toLocaleString()}`, messages: [], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
+        chats.unshift(newChat);
+        currentChatId = newChat.id;
+        saveChatsToStorage();
+        loadChatToUI();
+        closeSidebarPanel();
+    }
+
+    function openEditModal(chatId) {
+        editingChatId = chatId;
+        const chat = chats.find(c => c.id === chatId);
+        if (chat) { editChatNameInput.value = chat.title; editModal.classList.add('active'); }
+    }
+    function saveChatName() {
+        if (!editingChatId) return;
+        const newName = editChatNameInput.value.trim();
+        if (newName === "") { alert("Nama tidak boleh kosong!"); return; }
+        const chat = chats.find(c => c.id === editingChatId);
+        if (chat) { chat.title = newName; saveChatsToStorage(); renderHistoryList(); }
+        closeEditModal();
+    }
+    function closeEditModal() { editModal.classList.remove('active'); editingChatId = null; editChatNameInput.value = ""; }
+    saveEditBtn.addEventListener('click', saveChatName);
+    cancelEditBtn.addEventListener('click', closeEditModal);
+    editModal.addEventListener('click', (e) => { if (e.target === editModal) closeEditModal(); });
+
+    function openEditPesanModal(messageIndex) {
+        const chat = chats.find(c => c.id === currentChatId);
+        if (!chat) return;
+        const message = chat.messages[messageIndex];
+        if (!message || message.role !== 'user') return;
+        editingPesanIndex = messageIndex;
+        editPesanInput.value = message.content;
+        editPesanModal.classList.add('active');
+    }
+    async function saveEditedPesan() {
+        if (editingPesanIndex === null) return;
+        const newContent = editPesanInput.value.trim();
+        if (newContent === "") { alert("Pesan tidak boleh kosong!"); return; }
+        const chat = chats.find(c => c.id === currentChatId);
+        if (!chat) return;
+        chat.messages.splice(editingPesanIndex);
+        const newUserMessage = { role: 'user', content: newContent, timestamp: getCurrentTimestamp(), hidden: false };
+        chat.messages.push(newUserMessage);
+        chat.updatedAt = new Date().toISOString();
+        if (chat.messages.filter(m => m.role === 'user' && !m.hidden).length === 1) {
+            chat.title = newContent.substring(0, 30) + (newContent.length > 30 ? '...' : '');
+        }
+        saveChatsToStorage();
+        loadChatToUI();
+        const fullHistory = [...chat.messages];
+        showTyping();
+        const aiReply = await getAIResponseFromAnoman(newContent, fullHistory.slice(0, -1), null);
+        hideTyping();
+        const assistantMessage = { role: 'assistant', content: aiReply, timestamp: getCurrentTimestamp(), hidden: false };
+        chat.messages.push(assistantMessage);
+        chat.updatedAt = new Date().toISOString();
+        saveChatsToStorage();
+        loadChatToUI();
+        closeEditPesanModal();
+    }
+    function closeEditPesanModal() { editPesanModal.classList.remove('active'); editingPesanIndex = null; editPesanInput.value = ""; }
+    savePesanEditBtn.addEventListener('click', saveEditedPesan);
+    cancelPesanEditBtn.addEventListener('click', closeEditPesanModal);
+    editPesanModal.addEventListener('click', (e) => { if (e.target === editPesanModal) closeEditPesanModal(); });
+
+    function handleSearch() {
+        searchQuery = searchInput.value.toLowerCase().trim();
+        if (searchQuery) clearSearchBtn.classList.add('show'); else clearSearchBtn.classList.remove('show');
+        renderHistoryList();
+    }
+    function clearSearch() { searchInput.value = ""; searchQuery = ""; clearSearchBtn.classList.remove('show'); renderHistoryList(); }
+    searchInput.addEventListener('input', handleSearch);
+    clearSearchBtn.addEventListener('click', clearSearch);
+
+    function hideMessagePermanently(messageIndex) {
+        const chat = chats.find(c => c.id === currentChatId);
+        if (!chat) return;
+        if (messageIndex < 0 || messageIndex >= chat.messages.length) return;
+        const confirmDelete = confirm("Hapus pesan ini secara permanen? Pesan beserta gambar yang tersimpan akan dihapus dari riwayat dan Local Storage browser.");
+        if (!confirmDelete) return;
+        chat.messages.splice(messageIndex, 1);
+        chat.updatedAt = new Date().toISOString();
+        if (chat.messages.length > 0) {
+            const firstVisibleUserMsg = chat.messages.find(m => m.role === 'user' && !m.hidden);
+            if (firstVisibleUserMsg && chat.title === `Chat ${new Date(chat.createdAt).toLocaleString()}`) {
+                chat.title = firstVisibleUserMsg.content.substring(0, 30) + (firstVisibleUserMsg.content.length > 30 ? '...' : '');
+            }
+        }
+        saveChatsToStorage();
+        loadChatToUI();
+    }
+
+    function loadChatToUI() {
+        const chat = chats.find(c => c.id === currentChatId);
+        if (!chat) return;
+        const firstVisibleUser = chat.messages.find(m => m.role === 'user' && !m.hidden);
+        if (firstVisibleUser && (chat.title === `Chat ${new Date(chat.createdAt).toLocaleString()}` || chat.title.startsWith('Chat '))) {
+            chat.title = firstVisibleUser.content.substring(0, 30) + (firstVisibleUser.content.length > 30 ? '...' : '');
+            saveChatsToStorage();
+        }
+        while (messagesContainer.firstChild) messagesContainer.removeChild(messagesContainer.firstChild);
+        const visibleMessages = chat.messages.filter(msg => !msg.hidden);
+        if (visibleMessages.length === 0) {
+            const welcomeDiv = document.createElement('div');
+            welcomeDiv.className = 'welcome-message';
+            welcomeDiv.innerHTML = `<i class="fas fa-seedling" style="font-size: 32px; margin-bottom: 12px; display: block; color:#f06292;"></i>
+                                     Leafia AI ✨ Gemma 4 31B (Free)<br>🎯 Free Multimodal | Bisa Baca Gambar! 📷<br><span style="font-size:12px;">✨ Mulai ngobrol dengan AI super cerdas ✨</span><br><span style="font-size:10px;">🗑️ Hover pesan ➔ hapus permanen | ✏️ Edit pesan user (hover)</span><br><span class="websearch-badge"><i class="fas fa-globe"></i> Web Search Aktif - Cari info terbaru di internet!</span><br><span style="font-size:10px;">🔊 TTS Aktif - Suara Leafia (Anak Perempuan)</span>`;
+            messagesContainer.appendChild(welcomeDiv);
+        } else {
+            visibleMessages.forEach((msg) => {
+                const originalIndex = chat.messages.findIndex(m => m === msg);
+                const msgEl = createMessageElement(msg.role, msg.content, msg.timestamp, msg.image, originalIndex);
+                messagesContainer.appendChild(msgEl);
+            });
+        }
+        scrollToBottom();
+    }
+
+    // ========== CREATE MESSAGE ELEMENT (DIMODIFIKASI UNTUK TTS & ANGEL MODE) ==========
+// ========== CARD KHUSUS KODE + TOMBOL SALIN ==========
+function renderBubbleWithCode(bubble, content) {
+    let text = [], code = [], fence = null, lang = '', indent = 0;
+    const addText = () => {
+        const t = text.join('\n').replace(/^\n+|\n+$/g, '');
+        text = [];
+        if (!t) return;
+        const div = document.createElement('div');
+        div.innerHTML = t.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        bubble.appendChild(div);
+    };
+    const addCode = () => {
+        const source = code.join('\n');
+        code = [];
+        const card = document.createElement('div');
+        card.className = 'code-card';
+        card.innerHTML = '<div class="code-card-head"><span></span><div class="code-actions">'
+            + '<button type="button" class="code-tab aktif" data-mode="code">Code</button>'
+            + '<button type="button" class="code-tab" data-mode="preview">Preview</button>'
+            + '<button type="button" class="code-copy-btn"><i class="far fa-copy"></i> Salin</button>'
+            + '<button type="button" class="code-full-btn" title="Layar penuh" aria-label="Layar penuh" hidden><i class="fas fa-expand"></i></button>'
+            + '</div></div><pre><code></code></pre>';
+        card.querySelector('span').textContent = lang || 'kode';
+        card.querySelector('code').textContent = source;
+        card.dataset.lang = (lang || '').toLowerCase();
+        setupCodePreview(card);
+        const btn = card.querySelector('.code-copy-btn');
+        btn.addEventListener('click', async (e) => {
+            e.stopPropagation();
+            const ok = await copyCodeText(source);
+            btn.innerHTML = ok ? '<i class="fas fa-check"></i> Tersalin!' : 'Gagal menyalin';
+            setTimeout(() => { btn.innerHTML = '<i class="far fa-copy"></i> Salin'; }, 1800);
+        });
+        bubble.appendChild(card);
+    };
+    content.replace(/\r\n/g, '\n').split('\n').forEach(line => {
+        if (!fence) {
+            const open = line.match(/^(\s*)(`{3,}|~{3,})\s*([^`]*)$/);
+            if (open) {
+                addText();
+                indent = open[1].length; fence = open[2]; lang = open[3].trim().split(/\s+/)[0];
+            } else text.push(line);
+        } else {
+            const close = line.trim();
+            if (close.startsWith(fence) && close === fence[0].repeat(close.length)) {
+                addCode(); fence = null;
+            } else code.push(line.replace(new RegExp('^ {0,' + indent + '}'), ''));
+        }
+    });
+    // Jika jawaban berhenti sebelum blok ditutup, kodenya tetap masuk card
+    if (fence) addCode(); else addText();
+}
+
+// ========== MODE CODE / PREVIEW / LAYAR PENUH ==========
+function setupCodePreview(card) {
+    const pre = card.querySelector('pre');
+    const copyBtn = card.querySelector('.code-copy-btn');
+    const fullBtn = card.querySelector('.code-full-btn');
+    const tabs = card.querySelectorAll('.code-tab');
+    let frame = null;
+
+    // Layar penuh: lapisan sendiri di atas halaman, tanpa Fullscreen API bawaan browser
+    fullBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const overlay = document.createElement('div');
+        overlay.className = 'code-overlay';
+        overlay.innerHTML = '<button type="button" class="code-full-btn" title="Keluar layar penuh" aria-label="Keluar layar penuh"><i class="fas fa-compress"></i></button>';
+        const big = frame.cloneNode();
+        frame.srcdoc = ''; // preview kecil dimatikan dulu agar tidak jalan dobel
+        overlay.appendChild(big);
+        document.body.appendChild(overlay);
+        overlay.querySelector('button').addEventListener('click', (ev) => {
+            ev.stopPropagation();
+            overlay.remove();
+            frame.srcdoc = buildPreviewDoc(card);
+        });
+    });
+
+    tabs.forEach(tab => tab.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const preview = tab.dataset.mode === 'preview';
+        tabs.forEach(t => t.classList.toggle('aktif', t === tab));
+        if (preview && !frame) {
+            frame = document.createElement('iframe');
+            frame.className = 'code-preview';
+            // Sandbox tanpa allow-same-origin: kode tidak bisa membaca data LeafCy
+            frame.setAttribute('sandbox', 'allow-scripts allow-modals allow-forms');
+            frame.srcdoc = buildPreviewDoc(card);
+            card.appendChild(frame);
+        }
+        if (frame) frame.hidden = !preview;
+        pre.hidden = preview;
+        copyBtn.hidden = preview;
+        fullBtn.hidden = !preview;
+    }));
+}
+
+function buildPreviewDoc(card) {
+    const lang = card.dataset.lang;
+    const source = card.querySelector('code').textContent;
+    // Blok CSS/JS terpisah di jawaban yang sama ikut digabung ke preview HTML
+    const others = (names) => [...card.parentElement.querySelectorAll('.code-card')]
+        .filter(c => c !== card && names.includes(c.dataset.lang))
+        .map(c => c.querySelector('code').textContent).join('\n');
+    const page = (body) => '<!DOCTYPE html><' + 'html><' + 'head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><\/head><' + 'body>' + body + '<\/body><\/html>';
+    const safe = (js) => js.replace(/<\/script/gi, '<\\/script');
+
+    if (['html', 'htm', 'xhtml'].includes(lang) || /^\s*<(!doctype|html|svg|div|body)/i.test(source)) {
+        const css = others(['css']), js = others(['js', 'javascript']);
+        const extra = (css ? '<style>' + css + '</style>' : '') + (js ? '<script>' + safe(js) + '<\/script>' : '');
+        return /<html|<!doctype/i.test(source) ? source + extra : page(source + extra);
+    }
+    if (['svg', 'xml'].includes(lang) && source.includes('<svg')) return page(source);
+    if (lang === 'css') {
+        return page('<style>' + source + '</style><h1>Judul Contoh</h1><p>Paragraf contoh dengan <a href="#">tautan</a>.</p><button>Tombol</button> <input placeholder="Input"><div class="container"><div class="card box">Kotak contoh</div></div>');
+    }
+    if (['js', 'javascript'].includes(lang)) {
+        return page('<pre id="log" style="white-space:pre-wrap"></pre><script>const tulis=(...a)=>{document.getElementById("log").textContent+=a.map(x=>typeof x==="object"?JSON.stringify(x):String(x)).join(" ")+"\\n"};console.log=console.info=console.warn=console.error=tulis;window.onerror=m=>tulis("Error: "+m);<\/script><script>' + safe(source) + '<\/script>');
+    }
+    return page('<p style="font-family:sans-serif;text-align:center;margin-top:40px">Preview belum tersedia untuk bahasa ini.<br>Yang bisa: HTML, CSS, JavaScript, dan SVG.</p>');
+}
+
+async function copyCodeText(source) {
+    try {
+        await navigator.clipboard.writeText(source);
+        return true;
+    } catch (e) {
+        const area = document.createElement('textarea');
+        area.value = source;
+        area.style.cssText = 'position:fixed;opacity:0';
+        document.body.appendChild(area);
+        area.select();
+        const ok = document.execCommand('copy');
+        area.remove();
+        return ok;
+    }
+}
+
+    function createMessageElement(role, content, timestamp, imageData = null, originalMsgIndex) {
+        const wrapper = document.createElement('div');
+        wrapper.className = `message ${role}`;
+        wrapper.setAttribute('data-msg-original-idx', originalMsgIndex);
+        
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar';
+        if (role === 'user') {
+            avatar.innerHTML = '<i class="fas fa-user"></i>';
+        } else {
+            const img = document.createElement('img');
+            // Jika Angel Mode aktif, gunakan LeafCyChD.png
+            if (isAngelMode) {
+                img.src = 'LeafCyChD.png';
+                img.onerror = function() { this.src = 'https://via.placeholder.com/34x34/ffd54f/ffffff?text=Angel'; };
+            } else {
+                img.src = 'leafia1.png';
+                img.onerror = function() { this.src = 'https://via.placeholder.com/34x34/f06292/ffffff?text=Leaf'; };
+            }
+            img.alt = "Leafia";
+            avatar.appendChild(img);
+        }
+        
+        const rightPart = document.createElement('div');
+        rightPart.style.maxWidth = '100%';
+        rightPart.style.position = 'relative';
+        
+        const bubble = document.createElement('div');
+        bubble.className = 'bubble';
+        
+        let innerHtml = content
+            .replace(/\n/g, '<br>')
+            .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
+        
+        if (imageData && imageData.startsWith("http")) {
+            innerHtml = `<div class="image-preview-bubble">
+                            <img src="${imageData}" class="message-image" onclick="window.open(this.src)">
+                         </div><br>` + innerHtml;
+        } else if (imageData && imageData.startsWith("data:image")) {
+            innerHtml = `<div class="image-preview-bubble">
+                            <img src="${imageData}" class="message-image" onclick="window.open(this.src)">
+                         </div><br>` + innerHtml;
+        }
+        
+        bubble.innerHTML = innerHtml;
+        if (role === 'assistant' && /```|~~~/.test(content)) {
+            const textLength = content.replace(/\n/g, '<br>').replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>').length;
+            bubble.innerHTML = innerHtml.slice(0, innerHtml.length - textLength); // sisakan gambar saja
+            renderBubbleWithCode(bubble, content);
+        }
+        
+        const deleteBtn = document.createElement('div');
+        deleteBtn.className = 'delete-message-btn';
+        deleteBtn.innerHTML = '<i class="fas fa-trash-alt"></i>';
+        deleteBtn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            hideMessagePermanently(originalMsgIndex);
+        });
+        
+        rightPart.appendChild(bubble);
+        rightPart.appendChild(deleteBtn);
+        
+        if (role === 'user') {
+            const editBtn = document.createElement('div');
+            editBtn.className = 'edit-message-btn';
+            editBtn.innerHTML = '<i class="fas fa-pencil-alt"></i>';
+            editBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                openEditPesanModal(originalMsgIndex);
+            });
+            rightPart.appendChild(editBtn);
+        }
+        
+        const timeSpan = document.createElement('div');
+        timeSpan.className = 'timestamp';
+        const date = new Date(timestamp);
+        timeSpan.innerText = date.toLocaleTimeString([], { hour: '2-digit', minute:'2-digit' });
+        rightPart.appendChild(timeSpan);
+        
+        wrapper.appendChild(avatar);
+        wrapper.appendChild(rightPart);
+        
+        // ========== TAMBAHKAN TOMBOL SPEAK UNTUK PESAN AI ==========
+        if (role === 'assistant') {
+            setTimeout(() => {
+                addSpeakButtonToBubble(wrapper, content);
+            }, 50);
+        }
+        
+        return wrapper;
+    }
+
+    function getCurrentTimestamp() { return new Date().toISOString(); }
+    function scrollToBottom() { messagesContainer.scrollTo({ top: messagesContainer.scrollHeight, behavior: 'smooth' }); }
+
+    async function handleImageUpload(file) {
+        if (!file) return;
+        if (!file.type.startsWith('image/')) { alert('Hanya file gambar yang diperbolehkan!'); return; }
+        const loadingToast = document.createElement('div');
+        loadingToast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#f06292cc;color:white;padding:6px 16px;border-radius:40px;font-size:12px;z-index:2000;backdrop-filter:blur(4px);';
+        loadingToast.innerHTML = '<i class="fas fa-compress-alt"></i> Mengompres gambar...';
+        document.body.appendChild(loadingToast);
+        try {
+            const compressedBase64 = await compressImage(file, 500, 0.7);
+            loadingToast.remove();
+            const successToast = document.createElement('div');
+            successToast.style.cssText = 'position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#2ecc71cc;color:white;padding:6px 16px;border-radius:40px;font-size:12px;z-index:2000;';
+            successToast.innerHTML = '<i class="fas fa-check-circle"></i> Gambar berhasil dikompres!';
+            document.body.appendChild(successToast);
+            setTimeout(() => successToast.remove(), 1500);
+            pendingImageBase64 = compressedBase64;
+            previewArea.innerHTML = '';
+            const indicator = document.createElement('div');
+            indicator.className = 'image-preview-indicator';
+            indicator.innerHTML = `<img src="${pendingImageBase64}" alt="preview"><span>Gambar (terkompres)</span><i class="fas fa-times remove-preview"></i>`;
+            const closeBtn = indicator.querySelector('.remove-preview');
+            closeBtn.addEventListener('click', () => { pendingImageBase64 = null; previewArea.innerHTML = ''; });
+            previewArea.appendChild(indicator);
+        } catch (error) {
+            loadingToast.remove();
+            console.error(error);
+            alert('Gagal mengompres gambar: ' + error.message);
+        }
+    }
+
+    uploadBtn.addEventListener('click', () => fileInput.click());
+    fileInput.addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) handleImageUpload(e.target.files[0]);
+        fileInput.value = '';
+    });
+
+    let typingIndicatorElement = null;
+    function showTyping() {
+        if (typingIndicatorElement) return;
+        const tempDiv = document.createElement('div');
+        tempDiv.className = 'message assistant';
+        tempDiv.id = 'typingMsg';
+        const avatar = document.createElement('div');
+        avatar.className = 'avatar';
+        const img = document.createElement('img');
+        if (isAngelMode) {
+            img.src = 'LeafCyChD.png';
+            img.onerror = function() { this.src = 'https://via.placeholder.com/34x34/ffd54f/ffffff?text=Angel'; };
+        } else {
+            img.src = 'leafia1.png';
+            img.onerror = function() { this.src = 'https://via.placeholder.com/34x34/f06292/ffffff?text=Leaf'; };
+        }
+        img.alt = "Leafia";
+        avatar.appendChild(img);
+        const bubbleWrap = document.createElement('div');
+        const bubbleTyping = document.createElement('div');
+        bubbleTyping.className = 'bubble typing-indicator';
+        bubbleTyping.innerHTML = `<span></span><span></span><span></span>`;
+        bubbleWrap.appendChild(bubbleTyping);
+        tempDiv.appendChild(avatar);
+        tempDiv.appendChild(bubbleWrap);
+        messagesContainer.appendChild(tempDiv);
+        typingIndicatorElement = tempDiv;
+        scrollToBottom();
+    }
+    function hideTyping() {
+        hideSearchNotification();
+        if (typingIndicatorElement) { typingIndicatorElement.remove(); typingIndicatorElement = null; }
+    }
+
+    function addMessageToCurrentChat(role, content, imageData = null) {
+        const chat = chats.find(c => c.id === currentChatId);
+        if (!chat) return;
+        const message = { role, content: content.trim(), timestamp: getCurrentTimestamp(), hidden: false };
+        if (imageData) message.image = imageData;
+        chat.messages.push(message);
+        chat.updatedAt = new Date().toISOString();
+        if (chat.messages.filter(m => m.role === 'user' && !m.hidden).length === 1 && role === 'user') {
+            chat.title = content.substring(0, 30) + (content.length > 30 ? '...' : '');
+        }
+        saveChatsToStorage();
+        loadChatToUI();
+        
+        // ========== AUTO SPEAK UNTUK PESAN AI ==========
+        if (role === 'assistant' && isTTSAutoPlay && isTTSEnabled) {
+            setTimeout(() => {
+                speakText(content, { rate: 0.85, pitch: 1.6 });
+            }, 500);
+        }
+    }
+
+    async function sendUserMessage() {
+        if (!apiKey) { showApiModal(false); return; }
+        let userText = chatInput.value.trim();
+        const imageToSend = pendingImageBase64;
+        if (!userText && !imageToSend) return;
+        if (!userText) userText = "[Mengirim gambar]";
+        const isImageGenCommand = userText.startsWith("/gambar ") || userText.startsWith("/image ");
+        chatInput.disabled = true; sendBtn.disabled = true; uploadBtn.disabled = true;
+        addMessageToCurrentChat('user', userText, imageToSend);
+        chatInput.value = ''; chatInput.style.height = 'auto';
+        previewArea.innerHTML = '';
+        const imageForSend = pendingImageBase64;
+        pendingImageBase64 = null;
+        const chat = chats.find(c => c.id === currentChatId);
+        const fullHistory = chat ? [...chat.messages].slice(0, -1) : [];
+        if (isImageGenCommand) {
+            const prompt = userText.replace("/gambar ", "").replace("/image ", "").trim();
+            showTyping();
+            const generatedImage = await generateImage(prompt);
+            hideTyping();
+            if (generatedImage) addMessageToCurrentChat('assistant', `✨ Gambar berhasil dibuat!`, generatedImage);
+            else addMessageToCurrentChat('assistant', "⚠️ Gagal generate gambar. Coba lagi nanti ya. Nyaww~");
+            chatInput.disabled = false; sendBtn.disabled = false; uploadBtn.disabled = false;
+            chatInput.focus();
+            return;
+        }
+        showTyping();
+        const aiReply = await getAIResponseFromAnoman(userText, fullHistory, imageForSend);
+        hideTyping();
+        addMessageToCurrentChat('assistant', aiReply);
+        chatInput.disabled = false; sendBtn.disabled = false; uploadBtn.disabled = false;
+        chatInput.focus();
+    }
+
+    function switchToChat(chatId) {
+        stopSpeaking();
+        currentChatId = chatId;
+        localStorage.setItem('leafia_current_chat', currentChatId);
+        loadChatToUI();
+        renderHistoryList();
+        closeSidebarPanel();
+    }
+
+    function deleteChat(chatId, event) {
+        event.stopPropagation();
+        if (chats.length === 1) { alert("Minimal harus ada 1 chat! Buat chat baru dulu ya."); return; }
+        // Menghapus objek chat dari array membuat seluruh pesan/gambar di dalamnya
+        // ikut terhapus saat daftar chat ditulis ulang ke Local Storage.
+        chats = chats.filter(c => c.id !== chatId);
+        if (currentChatId === chatId) currentChatId = chats[0].id;
+        saveChatsToStorage();
+        loadChatToUI();
+        renderHistoryList();
+    }
+
+    function renderHistoryList() {
+        historyList.innerHTML = '';
+        let filteredChats = chats;
+        if (searchQuery) filteredChats = chats.filter(chat => chat.title.toLowerCase().includes(searchQuery));
+        if (filteredChats.length === 0 && searchQuery) {
+            const emptyDiv = document.createElement('div');
+            emptyDiv.style.cssText = 'text-align:center;padding:30px;color:#8a9a8a;';
+            emptyDiv.innerHTML = '<i class="fas fa-search"></i><br>Tidak ada percakapan yang cocok';
+            historyList.appendChild(emptyDiv);
+            return;
+        }
+        filteredChats.forEach(chat => {
+            const item = document.createElement('div');
+            item.className = 'history-item';
+            if (chat.id === currentChatId) item.classList.add('active');
+            const lastVisibleMsg = [...chat.messages].reverse().find(m => !m.hidden);
+            const preview = lastVisibleMsg ? lastVisibleMsg.content.substring(0, 40) : 'Tidak ada pesan tampak';
+            const date = new Date(chat.updatedAt);
+            item.innerHTML = `
+                <div class="history-title">
+                    <span class="history-title-text">${escapeHtml(chat.title)}</span>
+                    <button class="edit-title-btn" data-chat-id="${chat.id}"><i class="fas fa-pencil-alt"></i></button>
+                </div>
+                <div class="history-preview">${escapeHtml(preview)}</div>
+                <div class="history-time">${date.toLocaleDateString()} ${date.toLocaleTimeString()}</div>
+                <div style="display: flex; justify-content: flex-end; margin-top: 5px;"><i class="fas fa-trash" style="color: #e74c3c; font-size: 12px; cursor: pointer; opacity: 0.7;"></i></div>
+            `;
+            item.addEventListener('click', (e) => {
+                if (!e.target.classList.contains('fa-trash') && !e.target.closest('.edit-title-btn')) switchToChat(chat.id);
+            });
+            const deleteIcon = item.querySelector('.fa-trash');
+            if (deleteIcon) deleteIcon.addEventListener('click', (e) => deleteChat(chat.id, e));
+            const editBtn = item.querySelector('.edit-title-btn');
+            if (editBtn) {
+                editBtn.addEventListener('click', (e) => { e.stopPropagation(); openEditModal(chat.id); });
+            }
+            historyList.appendChild(item);
+        });
+    }
+
+    function escapeHtml(text) { const div = document.createElement('div'); div.textContent = text; return div.innerHTML; }
+    function closeSidebarPanel() { sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+    function openSidebarPanel() { sidebar.classList.add('open'); overlay.classList.add('show'); }
+
+    function initAppAfterKey() {
+        loadChatsFromStorage();
+        chatInput.disabled = false;
+        sendBtn.disabled = false;
+        uploadBtn.disabled = false;
+        chatInput.focus();
+        
+        // ========== INISIALISASI TTS ==========
+        setTimeout(() => {
+            loadTTSVoices().then(voices => {
+                console.log('🎤 Voices loaded:', voices.length);
+                createTTSButton();
+                setTimeout(() => {
+                    if (isTTSAutoPlay && document.querySelector('.welcome-message')) {
+                        speakText('Halo! Aku Leafia, suara anak perempuanku siap membantu! Nyaww~', { rate: 0.8, pitch: 1.7 });
+                    }
+                }, 1500);
+            });
+        }, 500);
+        
+        let webSearchStatus = "Dengan Web Search (Tavily) - otomatis mencari info terbaru di internet!";
+        if (!TAVILY_API_KEY || TAVILY_API_KEY === "tvly-dev-YOUR_API_KEY_HERE") {
+            webSearchStatus = "⚠️ Web Search belum aktif - daftar API key Tavily dulu ya! Kunjungi app.tavily.com untuk dapat API key gratis.";
+        }
+        
+        setTimeout(() => {
+            const chat = chats.find(c => c.id === currentChatId);
+            if (chat && chat.messages.filter(m => !m.hidden).length === 0) {
+                addMessageToCurrentChat('assistant', "Halo! ✨ Aku Leafia dengan **Zyrion Vanilla-Leaf v2 (Gemma 4 31B Free)** – Model AI **Multimodal GRATIS** dari Google(Dan Training Dari Zuya) yang bisa **BACA GAMBAR**! 📷 Sekarang aku bisa **MENCARI INFORMASI DI WEB OTOMATIS** Kalau kamu tanya tentang **berita terbaru, kejadian hari ini, atau info yang tidak aku ketahui**, aku akan mencari di internet untukmu! Kamu juga bisa hapus pesan dari tampilan (hover ➔ icon sampah) dan data pesan yang dihapus ikut dibuang dari penyimpanan browser! Kamu juga bisa **edit pesanmu sendiri** (hover ➔ ✏️) dan AI akan merespon ulang! Tanyakan apa pun, gratis selamanya! Nyaww~");
+            }
+        }, 600);
+    }
+
+    function init() {
+        const hasKey = loadApiKey();
+        if (!hasKey) {
+            showApiModal(true);
+            chatInput.disabled = true;
+            sendBtn.disabled = true;
+            uploadBtn.disabled = true;
+        } else {
+            initAppAfterKey();
+        }
+        initBgm();
+        initTheme();
+        menuHistoryBtn.addEventListener('click', openSidebarPanel);
+        closeSidebar.addEventListener('click', closeSidebarPanel);
+        overlay.addEventListener('click', closeSidebarPanel);
+        newChatBtn.addEventListener('click', createNewChat);
+        sendBtn.addEventListener('click', sendUserMessage);
+        apiGuideBtn.addEventListener('click', () => showApiModal(false));
+        chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); if (!chatInput.disabled) sendUserMessage(); } });
+        chatInput.addEventListener('input', function() { this.style.height = 'auto'; this.style.height = Math.min(130, this.scrollHeight) + 'px'; });
+        leafcyChar.classList.add('hide');
+        leafcyChar.classList.remove('show');
+        currentLeafCyState = false;
+        if (!TAVILY_API_KEY || TAVILY_API_KEY === "tvly-dev-YOUR_API_KEY_HERE") {
+            console.warn("%c⚠️ TAVILY API KEY BELUM DIISI! Web search tidak akan berfungsi. Daftar gratis di https://app.tavily.com", "color: orange; font-size: 14px;");
+        }
+    }
+
+    // ========== SHORTCUT KEYBOARD TTS ==========
+    document.addEventListener('keydown', (e) => {
+        if (e.ctrlKey && e.shiftKey && e.key === 'T') {
+            e.preventDefault();
+            const ttsBtn = document.getElementById('ttsBtn');
+            if (ttsBtn) ttsBtn.click();
+        }
+        if (e.key === 'Escape') stopSpeaking();
+    });
+
+    init();
+</script>
+<script id="leafia-anim">
+// ========== ANIMASI MASUK & KELUAR (SHATTER EFFECT) ==========
+// ========== VERSI OPTIMIZED - RINGAN & SMOOTH         ========
+// ============================================================
+
+/**
+ * Deteksi device low-end untuk menyesuaikan jumlah partikel.
+ * Semakin lemah device, semakin sedikit partikel & durasi lebih singkat.
+ */
+function detectDeviceTier() {
+    const cores = navigator.hardwareConcurrency || 2;
+    const mem = navigator.deviceMemory || 2;
+    const isMobile = /Mobi|Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+    const isSmallScreen = window.innerWidth <= 600;
+    
+    if (cores <= 2 || mem <= 2) return 'low';
+    if (isMobile || isSmallScreen || cores <= 4) return 'mid';
+    return 'high';
+}
+
+/**
+ * Cek apakah device terlalu lemah untuk animasi shatter.
+ * Kalau iya, kita skip animasi sama sekali supaya tidak lag.
+ */
+function shouldSkipShatter() {
+    const tier = detectDeviceTier();
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return tier === 'low' || prefersReduced;
+}
+
+/**
+ * Konfigurasi berdasarkan tier device.
+ */
+function getShatterConfig() {
+    const tier = detectDeviceTier();
+    if (tier === 'low') {
+        return { maxShards: 60,  gridBase: 2, durIn: 0.85, durOut: 0.95, jitter: 0.15 };
+    } else if (tier === 'mid') {
+        return { maxShards: 130, gridBase: 3, durIn: 1.05, durOut: 1.15, jitter: 0.25 };
+    } else {
+        return { maxShards: 220, gridBase: 4, durIn: 1.2,  durOut: 1.3,  jitter: 0.3  };
+    }
+}
+
+/**
+ * Mengambil elemen-elemen UI utama yang akan dipecah menjadi partikel.
+ */
+function collectUIElements() {
+    const selectors = [
+        '.chat-header',
+        '.logo-icon',
+        '.logo-text',
+        '.model-badge',
+        '.menu-history-btn',
+        '.bgm-toggle-btn',
+        '.dark-mode-btn',
+        '.privacy-btn',
+        '.btn-ai-ready',
+        '.donation-btn',
+        '#ttsBtn',
+        '.rate-limit-badge',
+        '.chat-messages',
+        '.welcome-message',
+        '.message',
+        '.bubble',
+        '.avatar',
+        '.timestamp',
+        '.input-container',
+        '.input-wrapper',
+        'textarea#chatInput',
+        '.send-btn',
+        '.bottom-info-text',
+        '.leafcy-character',
+        '.sidebar',
+        '.new-chat-btn'
+    ];
+    
+    const elements = [];
+    const seen = new Set();
+    
+    selectors.forEach(sel => {
+        document.querySelectorAll(sel).forEach(el => {
+            if (seen.has(el)) return;
+            seen.add(el);
+            const rect = el.getBoundingClientRect();
+            if (rect.width < 4 || rect.height < 4) return;
+            const style = window.getComputedStyle(el);
+            if (style.display === 'none' || style.visibility === 'hidden' || parseFloat(style.opacity) < 0.05) return;
+            elements.push({ el, rect });
+        });
+    });
+    
+    return elements;
+}
+
+/**
+ * Membuat partikel (shard) dari sebuah elemen — versi ringan.
+ * Menggunakan background solid/gradient sederhana, tanpa shadow.
+ */
+function createShardsFromElement(el, rect, gridBase, budgetRemaining) {
+    const shards = [];
+    if (budgetRemaining <= 0) return shards;
+    
+    // Batasi grid berdasarkan ukuran elemen & tier device
+    const cols = Math.max(1, Math.min(gridBase, Math.ceil(rect.width / 40)));
+    const rows = Math.max(1, Math.min(gridBase, Math.ceil(rect.height / 40)));
+    
+    const totalShards = cols * rows;
+    if (totalShards > budgetRemaining) {
+        // Kalau melebihi budget, kurangi grid
+        const scale = Math.sqrt(budgetRemaining / totalShards);
+        const newCols = Math.max(1, Math.floor(cols * scale));
+        const newRows = Math.max(1, Math.floor(rows * scale));
+        return createShardsFromElement(el, rect, Math.max(newCols, newRows), budgetRemaining);
+    }
+    
+    const shardW = rect.width / cols;
+    const shardH = rect.height / rows;
+    
+    // Ambil warna latar sederhana (hindari gradient kompleks)
+    const style = window.getComputedStyle(el);
+    let bg = style.backgroundColor;
+    if (!bg || bg === 'rgba(0, 0, 0, 0)' || bg === 'transparent') {
+        // Cek backgroundImage sederhana
+        const bgImg = style.backgroundImage;
+        if (bgImg && bgImg !== 'none' && bgImg.includes('gradient')) {
+            bg = bgImg; // gradient CSS murni, masih OK
+        } else {
+            bg = 'linear-gradient(135deg, #f06292, #e91e63)';
+        }
+    }
+    
+    const radius = Math.max(2, Math.min(8, parseFloat(style.borderTopLeftRadius) || 4));
+    
+    for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+            const shard = document.createElement('div');
+            shard.className = 'shard';
+            
+            const x = rect.left + c * shardW;
+            const y = rect.top + r * shardH;
+            
+            shard.style.left = x + 'px';
+            shard.style.top = y + 'px';
+            shard.style.width = Math.max(4, shardW) + 'px';
+            shard.style.height = Math.max(4, shardH) + 'px';
+            shard.style.borderRadius = radius + 'px';
+            shard.style.background = bg;
+            shard.style.opacity = '0.92';
+            
+            shards.push(shard);
+        }
+    }
+    
+    return shards;
+}
+
+/**
+ * ANIMASI KELUAR — versi optimized.
+ * Batch pakai requestAnimationFrame supaya tidak nge-block main thread.
+ */
+function hancurkanWebsite(onComplete) {
+    if (document.body.classList.contains('exiting')) return;
+    document.body.classList.add('exiting');
+    
+    // Kalau device lemah, langsung redirect tanpa animasi berat
+    if (shouldSkipShatter()) {
+        try {
+            if (typeof stopSpeaking === 'function') stopSpeaking();
+            if (typeof disableBgm === 'function') disableBgm();
+        } catch(e) {}
+        setTimeout(() => {
+            if (typeof onComplete === 'function') onComplete();
+        }, 350);
+        return;
+    }
+    
+    // Stop audio & animasi background
+    try {
+        if (typeof stopSpeaking === 'function') stopSpeaking();
+        if (typeof disableBgm === 'function') disableBgm();
+    } catch(e) {}
+    
+    const cfg = getShatterConfig();
+    
+    // Layer partikel
+    const layer = document.createElement('div');
+    layer.id = 'shatterLayer';
+    document.body.appendChild(layer);
+    
+    // Flash singkat
+    const flash = document.createElement('div');
+    flash.className = 'shatter-flash';
+    document.body.appendChild(flash);
+    setTimeout(() => flash.remove(), 700);
+    
+    const elements = collectUIElements();
+    
+    // Kumpulkan semua shard dulu (batch, tanpa layout thrashing)
+    const allShards = [];
+    let budget = cfg.maxShards;
+    
+    // Prioritaskan elemen besar dulu (header, chat, input) baru detail kecil
+    elements.sort((a, b) => (b.rect.width * b.rect.height) - (a.rect.width * a.rect.height));
+    
+    for (let i = 0; i < elements.length; i++) {
+        if (budget <= 0) break;
+        const { el, rect } = elements[i];
+        // Beri budget proporsional untuk elemen besar
+        const elBudget = Math.max(2, Math.min(budget, Math.ceil(budget / (elements.length - i))));
+        const shards = createShardsFromElement(el, rect, cfg.gridBase, elBudget);
+        shards.forEach(s => allShards.push(s));
+        budget -= shards.length;
+    }
+    
+    // Kalau tidak ada elemen, langsung redirect
+    if (allShards.length === 0) {
+        setTimeout(() => {
+            if (typeof onComplete === 'function') onComplete();
+        }, 400);
+        return;
+    }
+    
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const centerX = vw / 2;
+    const centerY = vh / 2;
+    const maxDist = Math.max(vw, vh) * 1.4;
+    
+    // Batch append dalam 1 frame → hindari layout thrashing
+    requestAnimationFrame(() => {
+        const frag = document.createDocumentFragment();
+        allShards.forEach(s => frag.appendChild(s));
+        layer.appendChild(frag);
+        
+        // Frame berikutnya: set animasi
+        requestAnimationFrame(() => {
+            allShards.forEach((shard) => {
+                const sx = parseFloat(shard.style.left);
+                const sy = parseFloat(shard.style.top);
+                
+                // Arah keluar dari pusat + sedikit random
+                const dirX = (sx - centerX) / centerX;
+                const dirY = (sy - centerY) / centerY;
+                const angle = Math.atan2(dirY, dirX) + (Math.random() - 0.5) * 0.7;
+                const dist = maxDist * (0.85 + Math.random() * 0.45);
+                
+                const dx = Math.cos(angle) * dist;
+                const dy = Math.sin(angle) * dist;
+                
+                const r2 = (Math.random() - 0.5) * 900;
+                
+                // Delay & durasi proporsional tier
+                const delay = Math.random() * cfg.jitter;
+                const dur = cfg.durOut + Math.random() * 0.35;
+                
+                shard.style.setProperty('--dx', dx.toFixed(1) + 'px');
+                shard.style.setProperty('--dy', dy.toFixed(1) + 'px');
+                shard.style.setProperty('--r2', r2.toFixed(1) + 'deg');
+                
+                shard.style.animation = `shardFlyOut ${dur}s cubic-bezier(0.45, 0.05, 0.65, 1) ${delay}s forwards`;
+            });
+        });
+    });
+    
+    // Total waktu: durasi maksimum + delay
+    const totalTime = (cfg.durOut + cfg.jitter + 0.2) * 1000;
+    setTimeout(() => {
+        if (typeof onComplete === 'function') onComplete();
+    }, totalTime);
+}
+
+/**
+ * ANIMASI MASUK — versi optimized.
+ * Kepingan datang dari luar, disusun dengan easing yang halus.
+ */
+function masukWebsite() {
+    // Kalau device lemah, langsung tampilkan UI normal
+    if (shouldSkipShatter()) {
+        document.body.classList.remove('entering');
+        return;
+    }
+    
+    document.body.classList.add('entering');
+    
+    const cfg = getShatterConfig();
+    
+    const layer = document.createElement('div');
+    layer.id = 'shatterLayer';
+    document.body.appendChild(layer);
+    
+    const elements = collectUIElements();
+    const allShards = [];
+    let budget = cfg.maxShards;
+    
+    // Sort: besar dulu
+    elements.sort((a, b) => (b.rect.width * b.rect.height) - (a.rect.width * a.rect.height));
+    
+    for (let i = 0; i < elements.length; i++) {
+        if (budget <= 0) break;
+        const { el, rect } = elements[i];
+        const elBudget = Math.max(2, Math.min(budget, Math.ceil(budget / (elements.length - i))));
+        const shards = createShardsFromElement(el, rect, cfg.gridBase, elBudget);
+        shards.forEach(s => allShards.push(s));
+        budget -= shards.length;
+    }
+    
+    if (allShards.length === 0) {
+        document.body.classList.remove('entering');
+        layer.remove();
+        return;
+    }
+    
+    const vw = window.innerWidth;
+    const vh = window.innerHeight;
+    const maxDist = Math.max(vw, vh) * 1.2;
+    
+    requestAnimationFrame(() => {
+        const frag = document.createDocumentFragment();
+        allShards.forEach(s => frag.appendChild(s));
+        layer.appendChild(frag);
+        
+        requestAnimationFrame(() => {
+            allShards.forEach((shard) => {
+                const angle = Math.random() * Math.PI * 2;
+                const dist = maxDist * (0.7 + Math.random() * 0.5);
+                const sx = Math.cos(angle) * dist;
+                const sy = Math.sin(angle) * dist;
+                const sr = (Math.random() - 0.5) * 900;
+                
+                const delay = Math.random() * cfg.jitter * 2;
+                const dur = cfg.durIn + Math.random() * 0.4;
+                
+                shard.style.setProperty('--sx', sx.toFixed(1) + 'px');
+                shard.style.setProperty('--sy', sy.toFixed(1) + 'px');
+                shard.style.setProperty('--sr', sr.toFixed(1) + 'deg');
+                
+                shard.style.opacity = '0';
+                shard.style.animation = `shardFlyIn ${dur}s cubic-bezier(0.22, 0.9, 0.35, 1) ${delay}s forwards`;
+            });
+        });
+    });
+    
+    // Flash saat selesai menyusun
+    const assembleFlash = document.createElement('div');
+    assembleFlash.className = 'assemble-flash';
+    document.body.appendChild(assembleFlash);
+    setTimeout(() => assembleFlash.remove(), 2200);
+    
+    // Total waktu: durasi maks + delay maks
+    const totalTime = (cfg.durIn + cfg.jitter * 2 + 0.35) * 1000;
+    
+    setTimeout(() => {
+        document.body.classList.remove('entering');
+        layer.style.transition = 'opacity 0.3s ease';
+        layer.style.opacity = '0';
+        setTimeout(() => layer.remove(), 320);
+    }, totalTime);
+}
+
+// Jalankan animasi masuk saat halaman siap
+window.addEventListener('load', () => {
+    // Delay kecil biar font & layout settle
+    setTimeout(() => {
+        masukWebsite();
+    }, 100);
+});
+
+
+/* ===== Hanya animasi; fungsi asli tetap dipakai ===== */
+(() => {
+  const body = document.body, box = messagesContainer;
+  const sementara = (el, kelas, ms) => { el.classList.add(kelas); setTimeout(() => el.classList.remove(kelas), ms); };
+
+  // Animasi hanya untuk pesan yang benar-benar baru
+  let chatLama = currentChatId;
+  let jumlah = box.querySelectorAll('[data-msg-original-idx]').length;
+  new MutationObserver(() => {
+    const pesan = box.querySelectorAll('[data-msg-original-idx]');
+    if (currentChatId === chatLama && pesan.length > jumlah) {
+      const baru = pesan[pesan.length - 1];
+      sementara(baru, baru.classList.contains('user') ? 'kirim' : 'jawab', 1000);
+    }
+    chatLama = currentChatId; jumlah = pesan.length;
+  }).observe(box, { childList: true });
+
+  const terbang = () => { if (chatInput.value.trim() && !chatInput.disabled) sementara(sendBtn, 'terbang', 600); };
+  sendBtn.addEventListener('click', terbang, true);
+  chatInput.addEventListener('keydown', e => { if (e.key === 'Enter' && !e.shiftKey) terbang(); }, true);
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.header-buttons > *, .model-badge, .new-chat-btn')) return;
+    const r = document.createElement('span');
+    r.className = 'riak'; r.style.left = e.clientX + 'px'; r.style.top = e.clientY + 'px';
+    body.appendChild(r); setTimeout(() => r.remove(), 600);
+  }, true);
+
+  // Transisi tema
+  const tema = () => body.classList.contains('dark-mode') ? 'bulan' : 'matahari';
+  let temaLama = tema();
+  new MutationObserver(() => {
+    const t = tema();
+    if (t === temaLama) return;
+    temaLama = t;
+    document.querySelectorAll('.langit').forEach(x => x.remove());
+    const l = document.createElement('div');
+    l.className = 'langit ' + t; l.innerHTML = '<b></b>';
+    body.appendChild(l); setTimeout(() => l.remove(), 1850);
+  }).observe(body, { attributes: true, attributeFilter: ['class'] });
+
+  // Penghapus: konfirmasi dulu, animasi, baru jalankan fungsi hapus asli
+  let sibuk = false;
+  const gosok = (targets, lanjut) => {
+    sibuk = true;
+    targets.forEach(el => {
+      el.style.position = 'relative';
+      const p = document.createElement('i'); p.className = 'penghapus';
+      el.appendChild(p); el.classList.add('dihapus');
+    });
+    setTimeout(() => {
+      const asli = window.confirm;
+      window.confirm = () => true;
+      try { lanjut(); } finally { window.confirm = asli; sibuk = false; }
+    }, 1450);
+  };
+
+  const hapusPesan = window.hideMessagePermanently;
+  window.hideMessagePermanently = i => {
+    if (sibuk || !confirm('Hapus pesan ini secara permanen? Pesan beserta gambar yang tersimpan akan dihapus dari riwayat dan Local Storage browser.')) return;
+    const kena = [...box.querySelectorAll('[data-msg-original-idx="' + i + '"]')];
+    gosok(kena, () => hapusPesan(i));
+  };
+
+  const hapusChat = window.deleteChat;
+  window.deleteChat = (id, ev) => {
+    ev.stopPropagation();
+    if (sibuk) return;
+    if (chats.length === 1) return hapusChat(id, ev);
+    const item = ev.target.closest('.history-item');
+    gosok(item ? [item] : [], () => hapusChat(id, ev));
+  };
+})();
+</script>
+</body>
+</html>
